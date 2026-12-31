@@ -5,26 +5,10 @@
     "desc": "点击「触发空指针」",
     "ok": true,
     "package": "com.webtest.crashlab",
-    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
-  },
-  {
-    "seq": 2,
-    "action": "system",
-    "desc": "关闭系统崩溃提示弹窗",
-    "ok": true,
-    "package": "permissioncontroller",
-    "activity": ""
-  },
-  {
-    "seq": 2,
-    "action": "ui",
-    "desc": "（关闭系统崩溃提示弹窗）",
-    "ok": true,
-    "package": "com.webtest.crashlab",
     "activity": "com.webtest.crashlab.MainActivity"
   },
   {
-    "seq": 3,
+    "seq": 2,
     "action": "ui",
     "desc": "点击「正常操作」",
     "ok": true,
@@ -32,12 +16,28 @@
     "activity": "com.webtest.crashlab.MainActivity"
   },
   {
-    "seq": 4,
+    "seq": 3,
     "action": "ui",
-    "desc": "点击「触发数组越界」",
+    "desc": "点击「触发空指针」",
     "ok": true,
     "package": "com.webtest.crashlab",
     "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 4,
+    "action": "system",
+    "desc": "关闭系统崩溃提示弹窗",
+    "ok": true,
+    "package": "permissioncontroller",
+    "activity": ""
+  },
+  {
+    "seq": 4,
+    "action": "ui",
+    "desc": "（关闭系统崩溃提示弹窗）",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
   },
   {
     "seq": 5,
@@ -58,7 +58,7 @@
   {
     "seq": 7,
     "action": "ui",
-    "desc": "点击「触发空指针」",
+    "desc": "点击「触发数组越界」",
     "ok": true,
     "package": "com.webtest.crashlab",
     "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
@@ -90,7 +90,7 @@
   {
     "seq": 11,
     "action": "ui",
-    "desc": "点击「已点击 #1798704872」",
+    "desc": "点击「已点击 #1798730439」",
     "ok": true,
     "package": "com.webtest.crashlab",
     "activity": "com.webtest.crashlab.MainActivity"
@@ -114,7 +114,7 @@
   {
     "seq": 14,
     "action": "ui",
-    "desc": "点击「已点击 #1798704884」",
+    "desc": "点击「已点击 #1798730452」",
     "ok": true,
     "package": "com.webtest.crashlab",
     "activity": "com.webtest.crashlab.MainActivity"
@@ -122,7 +122,7 @@
   {
     "seq": 15,
     "action": "ui",
-    "desc": "点击「已点击 #1798704886」",
+    "desc": "点击「已点击 #1798730454」",
     "ok": true,
     "package": "com.webtest.crashlab",
     "activity": "com.webtest.crashlab.MainActivity"
@@ -130,7 +130,7 @@
   {
     "seq": 16,
     "action": "ui",
-    "desc": "点击「已点击 #1798704888」",
+    "desc": "点击「已点击 #1798730456」",
     "ok": true,
     "package": "com.webtest.crashlab",
     "activity": "com.webtest.crashlab.MainActivity"
@@ -162,7 +162,7 @@
   {
     "seq": 20,
     "action": "ui",
-    "desc": "点击「已点击 #1798704905」",
+    "desc": "点击「已点击 #1798730473」",
     "ok": true,
     "package": "com.webtest.crashlab",
     "activity": "com.webtest.crashlab.MainActivity"

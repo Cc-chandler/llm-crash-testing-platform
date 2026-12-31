@@ -1,6 +1,6 @@
 {
-  "id": "run-20261231-161340-d6a4",
-  "created_at": "2026-12-31 16:13:40",
+  "id": "run-20261231-231949-ec73",
+  "created_at": "2026-12-31 23:19:49",
   "target_dir": "C:\\Users\\86184\\WorkBuddy\\2026-09-07-21-12-14\\web-testing-platform\\code\\examples\\android-crashlab",
   "target_name": "android-crashlab",
   "target_mode": "android",
@@ -28,13 +28,25 @@
     ],
     "actions_total": 21,
     "bugs_found": 2,
-    "elapsed_sec": 88.6,
+    "elapsed_sec": 90.3,
     "seed": 2026,
     "device": "emulator-5554",
     "android_sdk": "33",
     "packages": [
       "com.webtest.crashlab"
-    ]
+    ],
+    "checks": {
+      "taps": 18,
+      "swipes": 1,
+      "backs": 0,
+      "widgets_seen": 59,
+      "permission_dialogs": 0,
+      "crash_dialogs": 1,
+      "restarts": 9,
+      "crash_hits": 8,
+      "anr_hits": 0,
+      "skipped_not_front": 0
+    }
   },
   "device": "emulator-5554",
   "android_sdk": "33",

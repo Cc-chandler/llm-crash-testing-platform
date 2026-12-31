@@ -1,20 +1,45 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WebTest 测试报告 · run-20261231-161340-d6a4</title>
+<title>WebTest 测试报告 · run-20261231-231949-ec73</title>
 <style>
 :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f7f9; --card:#fff; --accent:#2f6fed;
-        --high:#d93025; --medium:#e37400; --low:#5f6368; }
+        --high:#d93025; --medium:#e37400; --low:#5f6368; --ok:#1a7f37; --okbg:#e6f4ea; }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
-.wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 28px 20px 60px; }
 header h1 { margin:0 0 4px; font-size:22px; }
 header .sub { color:var(--muted); font-size:13px; }
-.facts { display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:18px 0 22px; }
+h2 { font-size:16px; margin:26px 0 10px; }
+.facts { display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:18px 0 14px; }
 .fact { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
 .fact .k { color:var(--muted); font-size:12px; }
 .fact .v { font-size:17px; font-weight:600; margin-top:2px; word-break:break-all; }
 .fact .v.small { font-size:12px; font-weight:500; }
+.verdict { border-radius:10px; padding:12px 16px; margin:6px 0 4px; border:1px solid var(--line); background:var(--card); }
+.verdict b { display:block; font-size:14.5px; }
+.verdict span { color:var(--muted); font-size:12.5px; }
+.verdict.pass { border-left:4px solid var(--ok); background:#f4faf5; }
+.verdict.pass b { color:var(--ok); }
+.verdict.fail { border-left:4px solid var(--high); background:#fdf6f5; }
+.verdict.fail b { color:var(--high); }
+table.grid { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+table.grid th { text-align:left; font-size:12px; color:var(--muted); font-weight:600; background:#fafbfc; padding:8px 12px; border-bottom:1px solid var(--line); }
+table.grid td { padding:9px 12px; border-bottom:1px solid #f0f1f3; vertical-align:top; font-size:13px; }
+table.grid tr:last-child td { border-bottom:none; }
+.ck-name { font-weight:600; white-space:nowrap; }
+.ck-method { color:#4b5563; font-size:12.5px; }
+.pill { display:inline-block; border-radius:999px; padding:2px 10px; font-size:12.5px; white-space:nowrap; }
+.pill.pass { background:var(--okbg); color:var(--ok); }
+.pill.found { background:#fdecea; color:var(--high); font-weight:600; }
+.pill.info { background:#eef1f5; color:#374151; }
+.mono { font-family:Consolas,monospace; font-size:12.5px; word-break:break-all; }
+.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.bar { background:#eef1f5; border-radius:4px; height:8px; min-width:60px; }
+.bar i { display:block; height:8px; border-radius:4px; background:var(--accent); }
+details.acts { margin-top:10px; }
+details.acts summary { cursor:pointer; color:var(--accent); font-size:13px; margin:6px 0; }
+details.acts table.grid { margin-top:6px; }
 .bug { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--medium); border-radius:10px; padding:16px 18px; margin:14px 0; }
 .bug.sev-high { border-left-color:var(--high); }
 .bug.sev-low { border-left-color:var(--low); }
@@ -40,23 +65,29 @@ details summary { cursor:pointer; color:var(--accent); font-size:13px; margin:6p
 .pending { margin-top:12px; color:var(--muted); font-size:13px; border:1px dashed var(--line); border-radius:8px; padding:9px 12px; }
 .shot img { max-width:100%; border:1px solid var(--line); border-radius:8px; margin-top:6px; }
 .shot { margin-top:12px; font-size:12px; color:var(--muted); }
-.empty { background:var(--card); border:1px dashed var(--line); border-radius:10px; padding:24px; text-align:center; color:var(--muted); }
+.empty { background:var(--card); border:1px dashed var(--line); border-radius:10px; padding:18px; text-align:center; color:var(--muted); }
 .empty span { font-size:12px; }
 footer { margin-top:28px; color:var(--muted); font-size:12px; }
 </style></head><body><div class="wrap">
 <header>
   <h1>WebTest · Android 应用自动测试报告</h1>
-  <div class="sub">运行编号 run-20261231-161340-d6a4 ｜ 生成于 2026-12-31 16:13:40</div>
+  <div class="sub">运行编号 run-20261231-231949-ec73 ｜ 生成于 2026-12-31 23:19:49</div>
 </header>
 <div class="facts">
   <div class="fact"><div class="k">待测目录</div><div class="v small">C:\Users\86184\WorkBuddy\2026-09-07-21-12-14\web-testing-platform\code\examples\android-crashlab</div></div>
   <div class="fact"><div class="k">测试设备</div><div class="v small">emulator-5554</div></div>
+  <div class="fact"><div class="k">被测应用</div><div class="v small">com.webtest.crashlab</div></div>
   <div class="fact"><div class="k">探索步数</div><div class="v">20 / 20</div></div>
   <div class="fact"><div class="k">覆盖界面数</div><div class="v">1</div></div>
+  <div class="fact"><div class="k">耗时</div><div class="v">90.3 s</div></div>
   <div class="fact"><div class="k">发现 Bug</div><div class="v">2</div></div>
   <div class="fact"><div class="k">高 / 中 / 低</div><div class="v">2 / 0 / 0</div></div>
 </div>
-
+<div class="verdict fail"><b>结论：完成 20 步探索、覆盖 1 个界面，发现 2 个问题（高 2 / 中 0 / 低 0）。</b><span>下方依次为各检测项命中情况、探索覆盖与每条 Bug 的详情。</span></div>
+<h2>一、检测项与结果</h2><table class="grid checks"><thead><tr><th>检测项</th><th>检测方法（数据源）</th><th>覆盖</th><th>结果</th></tr></thead><tbody><tr><td class="ck-name">应用崩溃（未捕获异常）</td><td class="ck-method">logcat crash 缓冲 · FATAL EXCEPTION（须含被测包名）</td><td>20 步 · 1 个界面</td><td><span class="pill found">发现 2 个（BUG-001、BUG-002），累计命中 8 次</span></td></tr><tr><td class="ck-name">应用无响应（ANR）</td><td class="ck-method">logcat system 缓冲 · ANR in &lt;包名&gt;（排除窗口焦点超时 / skipping ANR）</td><td>20 步 · 1 个界面</td><td><span class="pill pass">未发现</span></td></tr><tr><td class="ck-name">系统权限弹窗拦截</td><td class="ck-method">控件树 · permissioncontroller 的「允许」按钮 → 自动点击</td><td>启动后 + 每步操作前</td><td><span class="pill info">未出现</span></td></tr><tr><td class="ck-name">系统崩溃提示弹窗</td><td class="ck-method">控件树 · Close app / App info → 点「关闭应用」（不点「应用信息」）</td><td>每步操作前</td><td><span class="pill info">自动关闭 1 次</span></td></tr><tr><td class="ck-name">异常退出后的恢复</td><td class="ck-method">前台包名检测 → 自动重新拉起应用并等界面就绪</td><td>每步操作前</td><td><span class="pill info">重新拉起 9 次</span></td></tr><tr><td class="ck-name">界面探索覆盖</td><td class="ck-method">dump_hierarchy 可点击控件（剔除系统导航栏）· 加权随机点击 / 上滑 / 返回</td><td>点击 18 次 · 上滑 1 次 · 返回 0 次 · 扫描可点控件 59 个</td><td><span class="pill info">20 步 · 1 个界面</span></td></tr></tbody></table>
+<h2>二、探索覆盖（1 个界面，按动作数排序）</h2><table class="grid"><thead><tr><th>界面</th><th class="num">动作数</th><th style="width:34%">占比</th></tr></thead><tbody><tr><td class="mono">com.webtest.crashlab.MainActivity</td><td class="num">13</td><td><div class="bar"><i style="width:100%"></i></div></td></tr></tbody></table>
+<details class="acts"><summary>探索动作记录（共 21 条，点开查看）</summary><table class="grid"><thead><tr><th class="num" style="width:52px">步</th><th>动作</th><th>界面</th></tr></thead><tbody><tr><td class="num">1</td><td>点击「触发空指针」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">2</td><td>点击「正常操作」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">3</td><td>点击「触发空指针」</td><td class="mono">com.android.launcher3.uioverrides.QuickstepLauncher</td></tr><tr><td class="num">4</td><td>关闭系统崩溃提示弹窗</td><td class="mono"></td></tr><tr><td class="num">4</td><td>（关闭系统崩溃提示弹窗）</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">5</td><td>点击「触发数组越界」</td><td class="mono">com.android.launcher3.uioverrides.QuickstepLauncher</td></tr><tr><td class="num">6</td><td>点击「正常操作」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">7</td><td>点击「触发数组越界」</td><td class="mono">com.android.launcher3.uioverrides.QuickstepLauncher</td></tr><tr><td class="num">8</td><td>点击「触发数组越界」</td><td class="mono">com.android.launcher3.uioverrides.QuickstepLauncher</td></tr><tr><td class="num">9</td><td>点击「正常操作」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">10</td><td>上滑（滚动列表）</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">11</td><td>点击「已点击 #1798730439」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">12</td><td>点击「触发空指针」</td><td class="mono">com.android.launcher3.uioverrides.QuickstepLauncher</td></tr><tr><td class="num">13</td><td>点击「正常操作」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">14</td><td>点击「已点击 #1798730452」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">15</td><td>点击「已点击 #1798730454」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">16</td><td>点击「已点击 #1798730456」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">17</td><td>点击「触发数组越界」</td><td class="mono">com.android.launcher3.uioverrides.QuickstepLauncher</td></tr><tr><td class="num">18</td><td>点击「触发数组越界」</td><td class="mono">com.android.launcher3.uioverrides.QuickstepLauncher</td></tr><tr><td class="num">19</td><td>点击「正常操作」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr><tr><td class="num">20</td><td>点击「已点击 #1798730473」</td><td class="mono">com.webtest.crashlab.MainActivity</td></tr></tbody></table><p class="muted" style="color:var(--muted);font-size:12px"></p></details>
+<h2>三、Bug 详情</h2>
         <section class="bug sev-high">
           <div class="bug-head">
             <span class="bid">BUG-001</span>
@@ -68,29 +99,73 @@ footer { margin-top:28px; color:var(--muted); font-size:12px; }
           <div class="meta">出错界面：com.webtest.crashlab / .MainActivity ｜ 首次触发：第 2 步 ｜ 签名：fe01a0f4f6</div>
           <pre class="msg">FATAL EXCEPTION: main | java.lang.NullPointerException: Attempt to invoke virtual method &#x27;int java.lang.String.length()&#x27; on a null object reference</pre>
           <details><summary>堆栈</summary><pre>E AndroidRuntime: FATAL EXCEPTION: main
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: Process: com.webtest.crashlab, PID: 14916
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method &#x27;int java.lang.String.length()&#x27; on a null object reference
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at com.webtest.crashlab.MainActivity$2.onClick(MainActivity.java:45)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.view.View.performClick(View.java:7506)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.view.View.performClickInternal(View.java:7483)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:29334)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-12-31 16:13:49.879   607  6970 W ActivityTaskManager:   Force finishing activity com.webtest.crashlab/.MainActivity
-12-31 16:13:50.048   607   629 I ActivityManager: Showing crash dialog for package com.webtest.crashlab u0
-12-31 16:13:50.056   607   629 W Looper  : Slow dispatch took 111ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=1
-12-31 16:13:50.191   607   629 D CoreBackPreview: Window{ef5d6d0 u0 Application Error: com.webtest.crashlab}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@b794685, mPriority=0}
-12-31 16:13:50.225   607   629 W Looper  : Slow dispatch took 168ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.ErrorDialogController$$ExternalSyntheticLambda3@8cc601 m=0
-12-31 16:13:50.399   607   631 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{2d07b03 u0 com.webtest.crashlab/.MainActivity} t97 f}}
-12-31 16:13:50.435   607   631 W ActivityTaskManager: Activity pause timeout for ActivityRecord{2d07b03 u0 com.webtest.crashlab/.MainActivity} t97 f}}
-12-31 16:13:50.851   607   607 W AccessibilityManagerService:  wait for adding window timeout: 455</pre></details>
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: Process: com.webtest.crashlab, PID: 29327
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method &#x27;int java.lang.String.length()&#x27; on a null object reference
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at com.webtest.crashlab.MainActivity$2.onClick(MainActivity.java:45)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.view.View.performClick(View.java:7506)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.view.View.performClickInternal(View.java:7483)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:29334)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-31 23:19:53.145 29327 29327 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-31 23:19:53.199   607 29401 I DropBoxManagerService: add tag=data_app_crash isTagEnabled=true flags=0x2
+12-31 23:19:53.228   607  5491 W ActivityTaskManager:   Force finishing activity com.webtest.crashlab/.MainActivity
+12-31 23:19:53.307   607   628 W Looper  : Slow dispatch took 100ms android.fg h=com.android.server.DropBoxManagerService$DropBoxManagerBroadcastHandler c=null m=1
+12-31 23:19:53.341   607  5491 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10129; state: DISABLED
+12-31 23:19:53.342   607  5491 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10129; state: DISABLED
+12-31 23:19:53.346   607  5491 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10129; state: DISABLED
+12-31 23:19:53.347   607  5491 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10129; state: DISABLED
+12-31 23:19:53.348   607  5491 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10129; state: DISABLED
+12-31 23:19:53.355   607   624 I WindowManager: WIN DEATH: Window{6f82142 u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity}
+12-31 23:19:53.374   607   631 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-31 23:19:53.375   607  6093 I ActivityManager: Process com.webtest.crashlab (pid 29327) has died: fg  TOP 
+12-31 23:19:53.556   607  6093 D ActivityManager: sync unfroze 2058 com.android.providers.calendar
+12-31 23:19:53.569   607  6093 D ActivityManager: sync unfroze 22310 com.android.externalstorage
+12-31 23:19:53.572   607  6093 D ActivityManager: sync unfroze 22359 android.process.media
+12-31 23:19:53.582   607  6093 D ActivityManager: sync unfroze 2139 com.android.messaging
+12-31 23:19:53.631   607   632 W WindowManager: Failed to deliver inset state change to w=Window{6f82142 u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity EXITING}
+12-31 23:19:53.631   607   632 W WindowManager: android.os.DeadObjectException
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:473)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3995)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$4(InsetsStateController.java:351)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$An2IoiA3BeA5IWc6QwBOjKArM80(Unknown Source:0)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda3.run(Unknown Source:2)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:345)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.animate(WindowAnimator.java:226)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.lambda$new$1(WindowAnimator.java:106)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.$r8$lambda$fo2Nk5bb9hY3lvmHsTnTEwtZMbI(Unknown Source:0)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator$$ExternalSyntheticLambda1.doFrame(Unknown Source:2)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1229)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1239)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.view.Choreographer.doCallbacks(Choreographer.java:899)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.view.Choreographer.doFrame(Choreographer.java:827)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1214)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.os.Looper.loop(Looper.java:288)
+12-31 23:19:53.631   607   632 W WindowManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-31 23:19:53.631   607   632 W WindowManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
+12-31 23:19:53.638   607  6093 D ActivityManager: sync unfroze 18931 com.app.damnvulnerablebank
+12-31 23:19:53.689   607   632 W WindowManager: Exception thrown during dispatchAppVisibility Window{6f82142 u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity EXITING}
+12-31 23:19:53.689   607   632 W WindowManager: android.os.DeadObjectException
+12-31 23:19:53.689   607   632 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 23:19:53.689   607   632 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 23:19:53.689   607   632 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:536)
+12-31 23:19:53.689   607   632 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3469)
+12-31 23:19:53.689   607   632 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1225)
+12-31 23:19:53.689   607   632 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:392)
+12-31 23:19:53.689   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6714)
+12-31 23:19:53.689   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.onAnimationFinished(ActivityRecord.java:7526)
+12-31 23:19:53.689   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.post</pre></details>
           <div class="block"><h4>复现步骤（出错前探索引擎的操作）</h4><ol class='trail'><li>点击「触发空指针」</li></ol></div>
           
             <div class="analysis">
@@ -110,75 +185,75 @@ footer { margin-top:28px; color:var(--muted); font-size:12px; }
             <span class="badge">应用崩溃</span>
             <span class="badge">触发 5 次</span>
           </div>
-          <div class="meta">出错界面：com.webtest.crashlab / .MainActivity ｜ 首次触发：第 5 步 ｜ 签名：09b6034595</div>
+          <div class="meta">出错界面：com.webtest.crashlab / .MainActivity ｜ 首次触发：第 6 步 ｜ 签名：09b6034595</div>
           <pre class="msg">FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsException: length=3; index=10</pre>
           <details><summary>堆栈</summary><pre>E AndroidRuntime: FATAL EXCEPTION: main
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: Process: com.webtest.crashlab, PID: 15122
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at com.webtest.crashlab.MainActivity$3.onClick(MainActivity.java:55)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.view.View.performClick(View.java:7506)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.view.View.performClickInternal(View.java:7483)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:29334)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-12-31 16:14:05.355   607  6358 W ActivityTaskManager:   Force finishing activity com.webtest.crashlab/.MainActivity
-12-31 16:14:05.488   607   959 I ActivityManager: Process com.webtest.crashlab (pid 15122) has died: fg  TOP 
-12-31 16:14:05.510   607  1811 I WindowManager: WIN DEATH: Window{6c8859d u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity}
-12-31 16:14:05.598   607   632 W WindowManager: Failed to deliver inset state change to w=Window{6c8859d u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity EXITING}
-12-31 16:14:05.598   607   632 W WindowManager: android.os.DeadObjectException
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:473)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3995)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$4(InsetsStateController.java:351)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$An2IoiA3BeA5IWc6QwBOjKArM80(Unknown Source:0)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda3.run(Unknown Source:2)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:345)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.animate(WindowAnimator.java:226)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.lambda$new$1(WindowAnimator.java:106)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.$r8$lambda$fo2Nk5bb9hY3lvmHsTnTEwtZMbI(Unknown Source:0)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator$$ExternalSyntheticLambda1.doFrame(Unknown Source:2)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1229)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1239)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.view.Choreographer.doCallbacks(Choreographer.java:899)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.view.Choreographer.doFrame(Choreographer.java:827)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1214)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.Handler.handleCallback(Handler.java:942)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.Looper.loopOnce(Looper.java:201)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.Looper.loop(Looper.java:288)
-12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-31 16:14:05.598   607   632 W WindowManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
-12-31 16:14:05.682   607   632 W WindowManager: Exception thrown during dispatchAppVisibility Window{6c8859d u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity EXITING}
-12-31 16:14:05.682   607   632 W WindowManager: android.os.DeadObjectException
-12-31 16:14:05.682   607   632 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
-12-31 16:14:05.682   607   632 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
-12-31 16:14:05.682   607   632 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:536)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3469)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1225)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:392)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6714)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.onAnimationFinished(ActivityRecord.java:7526)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5405)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5364)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5368)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.AppTransitionController.handleClosingApps(AppTransitionController.java:1144)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.AppTransitionController.handleAppTransitionReady(AppTransitionController.java:292)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.RootWindowContainer.checkAppTransitionReady(RootWindowContainer.java:970)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:834)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:777)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
-12-31 16:14:05.682   607   632 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:115)
-12-31 16:14:05.682   607   6</pre></details>
-          <div class="block"><h4>复现步骤（出错前探索引擎的操作）</h4><ol class='trail'><li>点击「正常操作」</li><li>点击「触发数组越界」</li></ol></div>
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: Process: com.webtest.crashlab, PID: 29667
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at com.webtest.crashlab.MainActivity$3.onClick(MainActivity.java:55)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.view.View.performClick(View.java:7506)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.view.View.performClickInternal(View.java:7483)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:29334)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-31 23:20:18.848 29667 29667 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-31 23:20:18.878   607 29736 I DropBoxManagerService: add tag=data_app_crash isTagEnabled=true flags=0x2
+12-31 23:20:18.879   607   624 W ActivityTaskManager:   Force finishing activity com.webtest.crashlab/.MainActivity
+12-31 23:20:18.981   607   623 I ActivityManager: Process com.webtest.crashlab (pid 29667) has died: fg  TOP 
+12-31 23:20:18.982   607  6093 I WindowManager: WIN DEATH: Window{ba83772 u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity}
+12-31 23:20:19.096   607   632 W WindowManager: Failed to deliver inset state change to w=Window{ba83772 u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity EXITING}
+12-31 23:20:19.096   607   632 W WindowManager: android.os.DeadObjectException
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:473)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3995)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$4(InsetsStateController.java:351)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController.$r8$lambda$An2IoiA3BeA5IWc6QwBOjKArM80(Unknown Source:0)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda3.run(Unknown Source:2)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:345)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.animate(WindowAnimator.java:226)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.lambda$new$1(WindowAnimator.java:106)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator.$r8$lambda$fo2Nk5bb9hY3lvmHsTnTEwtZMbI(Unknown Source:0)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.wm.WindowAnimator$$ExternalSyntheticLambda1.doFrame(Unknown Source:2)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1229)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1239)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.view.Choreographer.doCallbacks(Choreographer.java:899)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.view.Choreographer.doFrame(Choreographer.java:827)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1214)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.os.Looper.loop(Looper.java:288)
+12-31 23:20:19.096   607   632 W WindowManager: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-31 23:20:19.096   607   632 W WindowManager: 	at com.android.server.ServiceThread.run(ServiceThread.java:44)
+12-31 23:20:19.110   607   631 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-31 23:20:19.249   607   632 W WindowManager: Exception thrown during dispatchAppVisibility Window{ba83772 u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity EXITING}
+12-31 23:20:19.249   607   632 W WindowManager: android.os.DeadObjectException
+12-31 23:20:19.249   607   632 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 23:20:19.249   607   632 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 23:20:19.249   607   632 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:536)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3469)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1225)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:392)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6714)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.onAnimationFinished(ActivityRecord.java:7526)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5405)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5364)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5368)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.AppTransitionController.handleClosingApps(AppTransitionController.java:1144)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.AppTransitionController.handleAppTransitionReady(AppTransitionController.java:292)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.RootWindowContainer.checkAppTransitionReady(RootWindowContainer.java:970)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:834)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:777)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-31 23:20:19.249   607   632 W WindowManager: 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(W</pre></details>
+          <div class="block"><h4>复现步骤（出错前探索引擎的操作）</h4><ol class='trail'><li>点击「触发数组越界」</li></ol></div>
           
             <div class="analysis">
               <div class="ai-head">LLM 根因分析 <span class="conf">置信度 high</span></div>
@@ -189,5 +264,5 @@ footer { margin-top:28px; color:var(--muted); font-size:12px; }
             </div>
           <div class="shot">触发时截图：<br><img src="screenshots/BUG-002.png" alt="BUG-002 截图"></div>
         </section>
-<footer>WebTest · 网页版 Android 应用自动测试平台 · 输入待测目录 → 动态执行 → 捕获运行时错误 → LLM 根因分析</footer>
+<footer><a href="/">← 返回测试平台</a> · WebTest · 网页版 Android 应用自动测试平台 · 输入待测目录 → 动态执行 → 捕获运行时错误 → LLM 根因分析</footer>
 </div></body></html>

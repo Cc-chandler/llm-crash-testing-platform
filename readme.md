@@ -6,6 +6,10 @@
 
 ![平台界面](samples/ui.png)
 
+![Android 报告（CrashLab，2 个 Bug）](samples/report-android.png)
+
+> 0 Bug 时的报告（Clash，9 个界面）：`samples/report-android-0bug.png`；可打开的完整 HTML：`samples/demo-run-android/report.html`。
+
 ---
 
 ## 1. 对照课程的硬性要求
@@ -59,7 +63,7 @@ python code/cli.py apply <run_id> BUG-001 resp.json                            #
 
 | 待测对象 | 目录 | 步数 / 种子 | 耗时 | 结果 |
 |---|---|---|---|---|
-| **CrashLab**（本仓库自带的演示 APK，故意植入 2 个崩溃按钮） | `code/examples/android-crashlab` | 20 / 2026 | 88.6 秒 | **2 个 Bug**：`NullPointerException`（触发 3 次）、`ArrayIndexOutOfBoundsException`（触发 5 次），截图 + LLM 分析齐全 |
+| **CrashLab**（本仓库自带的演示 APK，故意植入 2 个崩溃按钮） | `code/examples/android-crashlab` | 20 / 2026 | 90.3 秒 | **2 个 Bug**：`NullPointerException`（触发 3 次）、`ArrayIndexOutOfBoundsException`（触发 5 次），截图 + LLM 分析齐全 |
 | InsecureShop（OWASP 教学漏洞 App） | `C:\Users\86184\Android\apk_single` | 14 / 5 | 46.6 秒 | 0 个崩溃（一直停在 LoginActivity：它是**逻辑漏洞**类 App，不是崩溃型） |
 | DamnVulnerableBank（教学漏洞 App） | `D:\apk-samples` | 28 / 7（与 InsecureShop 同批） | 196.3 秒 | 0 个崩溃；该 App 在本 AVD 一启动就 Toast「**Phone is Rooted**」并自行退出，没有可交互界面 |
 | Clash Meta for Android（`universal-release.apk`） | `C:\Users\86184\Android\apk_clash` | 10 / 3 | 48.9 秒 | 0 个 Bug；能自动点掉 Android 13 的通知权限弹窗，进入 Settings / Logs / Help 等页面正常探索 |
@@ -122,6 +126,17 @@ python code/cli.py apply <run_id> BUG-001 resp.json                            #
 | 报告 | `code/webtest/report.py` | 按 `run["target_mode"] == "android"` 切换文案（测试设备 / 出错界面 / 覆盖界面数…） |
 | Web 服务 | `code/webtest/app.py` | REST API + 静态前端 |
 | 前端 | `code/webtest/static/` | 原生 HTML/CSS/JS，零构建；顶部设备状态栏、示例徽章、进度、报告卡片 |
+
+### 4.1 报告里有什么（`report.html` / `report.md`）
+
+| 区块 | 内容 |
+|---|---|
+| 结论条 | 一句话结论：完成 N 步探索、覆盖 M 个界面、K 项检测是否触发（未发现 / 发现 N 个） |
+| **一、检测项与结果** | 逐项列出每个检测项：检测方法（数据源）、覆盖范围、结果（`未发现` / `发现 N 个（BUG-xxx）` / `自动处理 N 次`）。Android：应用崩溃（FATAL EXCEPTION）、ANR、权限弹窗拦截、系统崩溃提示弹窗、异常退出后的恢复、界面探索覆盖（点击/上滑/返回次数、扫描控件数）；网页：未捕获 JS 异常、console.error、请求失败、服务端 5xx、页面崩溃、页面探索覆盖 |
+| **二、探索覆盖** | 按界面（网页：页面）聚合动作数与占比条；`探索动作记录` 折叠表列出每一步做了什么（步号 / 动作 / 界面），最多列 300 条 |
+| **三、Bug 详情** | 每条 Bug 的严重性 / 类型 / 触发次数、签名、出错界面、错误消息、堆栈、复现步骤、触发截图、LLM 根因分析（根因 / 触发条件 / 修复建议 / 最小复现步骤） |
+
+检测项的原始计数写在 `run.json` 的 `summary.checks` 里（`taps/swipes/backs/widgets_seen/permission_dialogs/crash_dialogs/restarts/crash_hits/anr_hits`），报告的「检测项与结果」表就是从它渲染的。
 
 ---
 
@@ -220,7 +235,7 @@ WEBTEST_LLM_MODEL=gpt-4o-mini                    # 可选
 
 ### 6.4 本次演示的往返记录
 
-- `samples/demo-run-android/`：CrashLab 那次运行（`run-20261231-161340-d6a4`）的完整证据——2 条提示词（`llm/requests/`）、本 Agent 返回的 2 份 JSON（`llm/responses/`）、最终 `report.html` / `report.md` 与 2 张触发截图；
+- `samples/demo-run-android/`：CrashLab 那次运行（`run-20261231-231949-ec73`）的完整证据——2 条提示词（`llm/requests/`）、本 Agent 返回的 2 份 JSON（`llm/responses/`）、最终 `report.html` / `report.md` 与 2 张触发截图；
 - `prompt/03-LLM分析记录.md`：上述提示词与返回 JSON 的逐条对照（并附网页模式 4 条的历史记录）。
 
 ---

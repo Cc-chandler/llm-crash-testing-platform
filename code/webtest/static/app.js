@@ -293,10 +293,11 @@
       return;
     }
     if (!bugs.length) {
+      const more = '<br><a href="/api/runs/' + encodeURIComponent(run.id) + '/report.html" target="_blank">查看完整报告（检测项明细 / 探索覆盖 / 动作记录）→</a>';
       $("bugs").innerHTML = run.status === "done"
         ? (isAndroid
-            ? '<div class="empty">本次探索未捕获到应用崩溃 / ANR（logcat 中的 FATAL EXCEPTION / ANR in）。<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span></div>'
-            : '<div class="empty">本次探索未捕获到运行时错误（pageerror / console.error / 请求失败 / 5xx / 页面崩溃）。<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span></div>')
+            ? '<div class="empty">本次探索未捕获到应用崩溃 / ANR（logcat 中的 FATAL EXCEPTION / ANR in）。<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span>' + more + '</div>'
+            : '<div class="empty">本次探索未捕获到运行时错误（pageerror / console.error / 请求失败 / 5xx / 页面崩溃）。<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span>' + more + '</div>')
         : '<div class="empty">运行中，暂未发现错误…</div>';
       return;
     }

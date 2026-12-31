@@ -4,10 +4,11 @@
 
 ## 一、Android 模式（本次交付的演示）
 
-- 运行编号：`run-20261231-161340-d6a4`
+- 运行编号：`run-20261231-231949-ec73`
 - 待测目录：`code/examples/android-crashlab`（内含 `CrashLab.apk`，包名 `com.webtest.crashlab`）
 - 设备：`emulator-5554`（AVD `wt_api33`，Android API 33）
-- 参数：20 步、随机种子 2026、无头模式；耗时 88.6 秒
+- 参数：20 步、随机种子 2026、无头模式；耗时 90.3 秒
+- 检测项统计（`summary.checks`）：点击 18 次、上滑 1 次、扫描可点控件 59 个、崩溃命中 8 次、自动关闭系统崩溃提示弹窗 1 次、异常退出后重新拉起 9 次、权限弹窗 0 次、ANR 0 次
 - 结果：2 个 Bug，均已被 LLM 分析（`pending_llm = []`）
 - 原始产物：`samples/demo-run-android/`（`report.html` / `report.md` / `bugs.json` / `screenshots/` / `llm/`）
 

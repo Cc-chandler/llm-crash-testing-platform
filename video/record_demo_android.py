@@ -24,7 +24,7 @@ def ensure_run():
     if runs.is_dir() and any(p.is_dir() for p in runs.iterdir()):
         return
     src = ROOT / "samples" / "demo-run-android"
-    dst = runs / "run-20261231-161340-d6a4"
+    dst = runs / "run-20261231-231949-ec73"
     if src.is_dir():
         runs.mkdir(parents=True, exist_ok=True)
         shutil.copytree(src, dst)

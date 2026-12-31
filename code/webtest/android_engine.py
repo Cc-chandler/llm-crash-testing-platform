@@ -243,6 +243,58 @@ def install_apk(d, apk_path):
     return True
 
 
+def resolve_launcher(pkg, serial=None):
+    """解析应用的 LAUNCHER Activity（返回 "包名/Activity"），解析不到返回空串。"""
+    r = adb(_sargs(serial, ["shell", "cmd", "package", "resolve-activity", "--brief",
+                            "-c", "android.intent.category.LAUNCHER", pkg]), timeout=15)
+    for ln in (r.stdout or "").splitlines():
+        ln = ln.strip()
+        if "/" in ln and " " not in ln:
+            return ln
+    return ""
+
+
+def resolve_main_activity(pkg, serial=None):
+    """LAUNCHER 别名被应用禁用时的兜底：从 dumpsys package 的 Resolver Table 里
+    找一个带 android.intent.action.MAIN 的 Activity（优先名字以 MainActivity 结尾的）。"""
+    r = adb(_sargs(serial, ["shell", "dumpsys", "package", pkg]), timeout=20)
+    lines = (r.stdout or "").splitlines()
+    best = ""
+    for i, raw in enumerate(lines):
+        parts = raw.strip().split()
+        comp = next((x for x in parts if x.startswith(pkg + "/")), "")
+        if not comp:
+            continue
+        block = []
+        for ln2 in lines[i + 1:i + 10]:
+            t = ln2.strip()
+            if not t:
+                break
+            if t.startswith("Action:") or t.startswith("Category:"):
+                block.append(t)
+                continue
+            break
+        if any("android.intent.action.MAIN" in b for b in block):
+            if comp.split("/")[-1].endswith("MainActivity"):
+                return comp
+            best = best or comp
+    return best
+
+
+def start_app(pkg, serial=None):
+    """启动应用。优先用 am start 直接拉起解析到的 LAUNCHER Activity；
+    有些应用会禁用桌面别名/图标（如 Clash 的「隐藏图标」），此时 monkey 解析不到入口会失败，
+    所以不能只依赖 monkey：解析不到 LAUNCHER 时再从 dumpsys 里找 MAIN Activity。返回是否成功发起启动。"""
+    comp = resolve_launcher(pkg, serial) or resolve_main_activity(pkg, serial)
+    if comp:
+        r = adb(_sargs(serial, ["shell", "am", "start", "-n", comp]), timeout=20)
+        out = (r.stdout or "") + (r.stderr or "")
+        if "Error" not in out:
+            return True
+    r = adb(_sargs(serial, ["shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1"]), timeout=20)
+    return "Events injected: 1" in (r.stdout or "")
+
+
 def clear_crash_buffer():
     adb(["logcat", "-c", "-b", "crash"], timeout=10)
     adb(["logcat", "-c", "-b", "system"], timeout=10)
@@ -411,6 +463,12 @@ class AndroidExplorer:
         self.last_activity = ""
         self._front_pkg = ""
         self.current = {"step": 0, "trail": []}
+        # 各项检测/处理的计数（写进 summary["checks"]，报告里逐项展示）
+        self.checks = {
+            "taps": 0, "swipes": 0, "backs": 0, "widgets_seen": 0,
+            "permission_dialogs": 0, "crash_dialogs": 0, "restarts": 0,
+            "crash_hits": 0, "anr_hits": 0, "skipped_not_front": 0,
+        }
 
     # ---- 对外入口 ----
     def run(self):
@@ -449,7 +507,7 @@ class AndroidExplorer:
                     continue
                 clear_crash_buffer()
                 try:
-                    d.app_start(pkg)
+                    start_app(pkg, serial=self.serial)
                 except Exception as e:
                     self.log(f"启动失败：{e}")
                 time.sleep(1.0)
@@ -506,6 +564,7 @@ class AndroidExplorer:
             "device": serial,
             "android_sdk": str(d.info.get("sdkInt", "")),
             "packages": packages,
+            "checks": dict(self.checks),
         }
         self.log(f"Android 探索完成：{done} 步，{len(packages)} 个应用，{summary['bugs_found']} 个 Bug，"
                  f"{summary['elapsed_sec']} 秒")
@@ -551,6 +610,7 @@ class AndroidExplorer:
         block = detect_crash(pkg)
         if block:
             kind = crash_kind(block)
+            self.checks["crash_hits" if kind == "crash" else "anr_hits"] += 1
             msg = crash_message(block, kind)
             # 崩溃后当前界面已是桌面/系统弹窗：出错界面用崩溃前最后停留的 Activity
             where = self.last_activity or (act if act and "launcher" not in (cp or "") else "") or "（崩溃后界面）"
@@ -598,6 +658,7 @@ class AndroidExplorer:
                     except Exception:
                         return False
                     time.sleep(0.5)
+                    self.checks["crash_dialogs"] += 1
                     return True
         return False
 
@@ -619,8 +680,9 @@ class AndroidExplorer:
                 self._dismiss_system_dialog()
             if (restarts == 0 or time.time() - t0 > 2.5) and restarts < 2:
                 restarts += 1
+                self.checks["restarts"] += 1
                 try:
-                    d.app_start(pkg)
+                    start_app(pkg, serial=self.serial)
                 except Exception:
                     pass
             time.sleep(0.4)
@@ -716,6 +778,7 @@ class AndroidExplorer:
         if not target:
             return False
         input_tap(target[0], target[1], serial=self.serial)
+        self.checks["permission_dialogs"] += 1
         self._note_system_action(f"授予系统权限（{label}）")
         time.sleep(0.6)
         return True
@@ -734,6 +797,7 @@ class AndroidExplorer:
             cur = d.app_current() or {}
             if cur.get("package") != pkg:
                 # 应用不在前台（刚崩完还没拉起来 / 被弹窗挡住）：不点，交给下一步重拉
+                self.checks["skipped_not_front"] += 1
                 return "（应用不在前台，跳过本次操作）"
             if cur.get("activity"):
                 self.last_activity = cur["activity"]
@@ -741,6 +805,7 @@ class AndroidExplorer:
             pass
         self._pre_shot(d)
         widgets = self._widgets(d)
+        self.checks["widgets_seen"] += len(widgets)
         if self._looks_like_crash_dialog(widgets):
             self._dismiss_system_dialog()
             self._note_system_action("关闭系统崩溃提示弹窗")
@@ -750,6 +815,7 @@ class AndroidExplorer:
             w = self._pick(widgets)
             self._weights[w["key"]] = self._weights.get(w["key"], 0) + 1
             desc = f"点击「{w['label'][:28]}」"
+            self.checks["taps"] += 1
             try:
                 input_tap(w["x"], w["y"], serial=self.serial)
             except Exception as e:
@@ -759,11 +825,13 @@ class AndroidExplorer:
             w, h = d.window_size()
             x1, y1 = self.rng.randint(int(w * 0.25), int(w * 0.75)), self.rng.randint(int(h * 0.55), int(h * 0.75))
             x2, y2 = self.rng.randint(int(w * 0.25), int(w * 0.75)), self.rng.randint(int(h * 0.25), int(h * 0.45))
+            self.checks["swipes"] += 1
             try:
                 input_swipe(x1, y1, x2, y2, 180, serial=self.serial)
             except Exception:
                 pass
             return "上滑（滚动列表）"
+        self.checks["backs"] += 1
         try:
             input_key(4, serial=self.serial)
         except Exception:

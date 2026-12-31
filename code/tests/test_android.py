@@ -105,3 +105,82 @@ def test_single_apk_file_path_supported(tmp_path):
     other = tmp_path / "note.txt"
     other.write_text("x", encoding="utf-8")
     assert ae.has_apks(other) is False
+
+
+def test_report_shows_checks_and_coverage():
+    """报告要逐项列出检测项与结果，并按界面聚合动作数。"""
+    run = {"id": "run-ck", "target_dir": r"D:/apk-samples", "target_mode": "android",
+           "device": "emulator-5554", "android_sdk": "33", "packages": ["com.demo.app"],
+           "options": {"steps": 40},
+           "summary": {"steps_done": 40,
+                       "urls_visited": ["com.demo.app.MainActivity", "com.demo.app.SettingsActivity"],
+                       "elapsed_sec": 30.0, "bugs_found": 0,
+                       "checks": {"taps": 35, "swipes": 3, "backs": 2, "widgets_seen": 120,
+                                  "permission_dialogs": 1, "crash_dialogs": 0, "restarts": 0,
+                                  "crash_hits": 0, "anr_hits": 0, "skipped_not_front": 0}}}
+    actions = [{"seq": 1, "desc": "点击「登录」", "activity": "com.demo.app.MainActivity"},
+               {"seq": 2, "desc": "点击「设置」", "activity": "com.demo.app.MainActivity"},
+               {"seq": 3, "desc": "点击「关于」", "activity": "com.demo.app.SettingsActivity"}]
+    ht = report.render_html(run, [], actions)
+    for kw in ("检测项与结果", "应用崩溃", "应用无响应", "系统权限弹窗拦截", "自动处理 1 次",
+               "界面探索覆盖", "点击 35 次", "探索覆盖", "探索动作记录", "com.demo.app.SettingsActivity"):
+        assert kw in ht, kw
+    assert "未发现" in ht and "均未触发" in ht
+    md = report.render_markdown(run, [], actions)
+    assert "检测项与结果" in md and "探索覆盖" in md and "点击 35 次" in md
+
+
+def test_start_app_falls_back_to_main_activity(monkeypatch):
+    """LAUNCHER 别名被应用禁用（monkey 解析不到入口）时，要能退回 am start MainActivity。"""
+    calls = []
+
+    class R:
+        def __init__(self, out):
+            self.stdout = out
+            self.stderr = ""
+
+    def fake_adb(args, timeout=20):
+        joined = " ".join(args)
+        calls.append(joined)
+        if "resolve-activity" in joined:
+            return R("No activity found\n")
+        if "dumpsys package" in joined:
+            return R("Resolver Table:/n  android.intent.action.MAIN:/n"
+                     "    6b53b41 com.demo.app/com.demo.app.MainActivity filter 1\n"
+                     "      Action: \"android.intent.action.MAIN\"\n"
+                     "      Category: \"android.intent.category.LAUNCHER\"\n")
+        if "am start" in joined:
+            return R("Starting: Intent { cmp=com.demo.app/com.demo.app.MainActivity }\n")
+        return R("")
+
+    monkeypatch.setattr(ae, "adb", fake_adb)
+    assert ae.start_app("com.demo.app", serial="emulator-5554") is True
+    assert any("am start" in c and "com.demo.app/com.demo.app.MainActivity" in c for c in calls)
+
+
+def test_start_app_falls_back_to_main_activity(monkeypatch):
+    """LAUNCHER 别名被应用禁用（monkey 解析不到入口）时，要能退回 am start MainActivity。"""
+    calls = []
+
+    class R:
+        def __init__(self, out):
+            self.stdout = out
+            self.stderr = ""
+
+    def fake_adb(args, timeout=20):
+        joined = " ".join(args)
+        calls.append(joined)
+        if "resolve-activity" in joined:
+            return R("No activity found\n")
+        if "dumpsys package" in joined:
+            return R("Resolver Table:/n  android.intent.action.MAIN:/n"
+                     "    6b53b41 com.demo.app/com.demo.app.MainActivity filter 1\n"
+                     "      Action: \"android.intent.action.MAIN\"\n"
+                     "      Category: \"android.intent.category.LAUNCHER\"\n")
+        if "am start" in joined:
+            return R("Starting: Intent { cmp=com.demo.app/com.demo.app.MainActivity }\n")
+        return R("")
+
+    monkeypatch.setattr(ae, "adb", fake_adb)
+    assert ae.start_app("com.demo.app", serial="emulator-5554") is True
+    assert any("am start" in c and "com.demo.app/com.demo.app.MainActivity" in c for c in calls)
