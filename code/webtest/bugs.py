@@ -17,6 +17,8 @@ KIND_LABELS = {
     "network_failed": "请求失败",
     "http_5xx": "服务端 5xx",
     "page_crash": "页面崩溃",
+    "crash": "应用崩溃",
+    "anr": "应用无响应（ANR）",
 }
 
 # 未标注 LLM 严重性时的默认级别（按「是否直接导致功能中断」粗分）
@@ -24,6 +26,8 @@ KIND_SEVERITY = {
     "js_error": "high",
     "http_5xx": "high",
     "page_crash": "high",
+    "crash": "high",
+    "anr": "high",
     "console_error": "medium",
     "network_failed": "medium",
 }
@@ -47,7 +51,11 @@ def normalize_message(message: str) -> str:
 
 
 def top_frame(stack: str) -> str:
-    """取堆栈里第一个「文件:行号」，形如 app.js:12。拿不到返回空串。"""
+    """取堆栈里第一处「文件:行号」：先认 Java/Android 帧（at a.b.C.m(Foo.java:12)），
+    再认 Web 帧（app.js:12:5）。拿不到返回空串。"""
+    m = re.search(r"at\s+[\w.$<>]+\(([\w$]+\.(?:java|kt)):(\d+)\)", stack or "")
+    if m:
+        return f"{m.group(1)}:{m.group(2)}"
     for ln in (stack or "").splitlines():
         m = re.search(r"([^\s()]+?):(\d+):(\d+)", ln)
         if not m:

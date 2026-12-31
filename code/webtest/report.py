@@ -28,6 +28,8 @@ def _run_facts(run, bugs):
         "id": run.get("id", ""),
         "target": run.get("target_dir", ""),
         "base_url": run.get("base_url", "") or "",
+        "device": run.get("device", "") or "",
+        "android": run.get("target_mode") == "android",
         "created_at": run.get("created_at", ""),
         "status": run.get("status", ""),
         "steps": (run.get("options") or {}).get("steps", 0),
@@ -51,20 +53,27 @@ def _md_escape(s):
 def render_markdown(run, bugs):
     f = _run_facts(run, bugs)
     L = []
-    L.append("# WebTest 自动测试报告\n")
+    L.append("# WebTest · Android 应用自动测试报告\n" if f["android"] else "# WebTest 自动测试报告\n")
     L.append("## 一、运行概览\n")
     L.append(f"- 运行编号：`{f['id']}`")
     L.append(f"- 待测目录：`{f['target']}`")
-    L.append(f"- 待测站点：{f['base_url']}")
+    if f["android"]:
+        L.append(f"- 测试设备：`{f['device']}`（Android API {run.get('android_sdk') or '?'}）")
+        L.append(f"- 被测应用：{', '.join(run.get('packages') or []) or '—'}")
+    else:
+        L.append(f"- 待测站点：{f['base_url']}")
     L.append(f"- 开始时间：{f['created_at']}")
     L.append(f"- 探索步数：{f['steps_done']} / {f['steps']}（随机种子 {f['seed']}）")
-    L.append(f"- 访问页面数：{f['visited']}")
+    L.append(f"- 覆盖界面数：{f['visited']}" if f["android"] else f"- 访问页面数：{f['visited']}")
     L.append(f"- 耗时：{f['elapsed']} 秒")
     L.append(f"- 发现 Bug：{f['total']} 个（高 {f['high']} / 中 {f['medium']} / 低 {f['low']}）\n")
 
     if f["total"] == 0:
         L.append("## 二、结果\n")
-        L.append("> 本次探索未捕获到运行时错误（pageerror / console.error / 请求失败 / 5xx / 页面崩溃）。")
+        if f["android"]:
+            L.append("> 本次探索未捕获到应用崩溃 / ANR（logcat 中的 FATAL EXCEPTION / ANR in）。")
+        else:
+            L.append("> 本次探索未捕获到运行时错误（pageerror / console.error / 请求失败 / 5xx / 页面崩溃）。")
         L.append("> 注意：这只说明「未发现硬错误」，不等于软件没有缺陷（测试不充分）。\n")
         return "\n".join(L)
 
@@ -84,7 +93,7 @@ def render_markdown(run, bugs):
         L.append(f"- **类型**：{b['kind_label']}（`{b['kind']}`）")
         L.append(f"- **严重性**：{_sev(b.get('severity'))}")
         L.append(f"- **签名**：`{b.get('signature', '')}`")
-        L.append(f"- **出错页面**：{b.get('url', '')}")
+        L.append(f"- **{'出错界面' if f['android'] else '出错页面'}**：{b.get('url', '')}")
         L.append(f"- **首次触发**：第 {b.get('step', '?')} 步；累计触发 {b.get('count', 1)} 次")
         if b.get("screenshot"):
             L.append(f"- **截图**：![{b['id']}]({b['screenshot']})")
@@ -135,8 +144,12 @@ def render_html(run, bugs):
     f = _run_facts(run, bugs)
     cards = []
     if not bugs:
-        cards.append('<div class="empty">本次探索未捕获到运行时错误（pageerror / console.error / 请求失败 / 5xx / 页面崩溃）。'
-                     '<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span></div>')
+        if f["android"]:
+            cards.append('<div class="empty">本次探索未捕获到应用崩溃 / ANR（logcat 中的 FATAL EXCEPTION / ANR in）。'
+                         '<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span></div>')
+        else:
+            cards.append('<div class="empty">本次探索未捕获到运行时错误（pageerror / console.error / 请求失败 / 5xx / 页面崩溃）。'
+                         '<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span></div>')
     for b in _sorted_bugs(bugs):
         sev = b.get("severity") or "medium"
         title = b.get("title_llm") or b.get("title")
@@ -167,7 +180,7 @@ def render_html(run, bugs):
             <span class="badge">{_h(b['kind_label'])}</span>
             <span class="badge">触发 {b.get('count', 1)} 次</span>
           </div>
-          <div class="meta">出错页面：{_h(b.get('url'))} ｜ 首次触发：第 {b.get('step', '?')} 步 ｜ 签名：{_h(b.get('signature'))}</div>
+          <div class="meta">{'出错界面' if f['android'] else '出错页面'}：{_h(b.get('url'))} ｜ 首次触发：第 {b.get('step', '?')} 步 ｜ 签名：{_h(b.get('signature'))}</div>
           <pre class="msg">{_h((b.get('message') or '').strip())}</pre>
           {stack_html}
           <div class="block"><h4>复现步骤（出错前探索引擎的操作）</h4>{trail_html}</div>
@@ -222,19 +235,19 @@ details summary {{ cursor:pointer; color:var(--accent); font-size:13px; margin:6
 footer {{ margin-top:28px; color:var(--muted); font-size:12px; }}
 </style></head><body><div class="wrap">
 <header>
-  <h1>WebTest 自动测试报告</h1>
+  <h1>{'WebTest · Android 应用自动测试报告' if f['android'] else 'WebTest 自动测试报告'}</h1>
   <div class="sub">运行编号 {_h(f['id'])} ｜ 生成于 {_h(f['created_at'])}</div>
 </header>
 <div class="facts">
   <div class="fact"><div class="k">待测目录</div><div class="v small">{_h(f['target'])}</div></div>
-  <div class="fact"><div class="k">待测站点</div><div class="v small">{_h(f['base_url'])}</div></div>
+  {('<div class="fact"><div class="k">测试设备</div><div class="v small">' + _h(f['device'] or '—') + '</div></div>') if f['android'] else ('<div class="fact"><div class="k">待测站点</div><div class="v small">' + _h(f['base_url']) + '</div></div>')}
   <div class="fact"><div class="k">探索步数</div><div class="v">{f['steps_done']} / {f['steps']}</div></div>
-  <div class="fact"><div class="k">访问页面数</div><div class="v">{f['visited']}</div></div>
+  <div class="fact"><div class="k">{'覆盖界面数' if f['android'] else '访问页面数'}</div><div class="v">{f['visited']}</div></div>
   <div class="fact"><div class="k">发现 Bug</div><div class="v">{f['total']}</div></div>
   <div class="fact"><div class="k">高 / 中 / 低</div><div class="v">{f['high']} / {f['medium']} / {f['low']}</div></div>
 </div>
 {''.join(cards)}
-<footer>WebTest · 网页应用自动测试平台 · 输入待测目录 → 动态执行 → 捕获运行时错误 → LLM 根因分析</footer>
+<footer>WebTest · {'网页版 Android 应用自动测试平台' if f['android'] else '网页应用自动测试平台'} · 输入待测目录 → 动态执行 → 捕获运行时错误 → LLM 根因分析</footer>
 </div></body></html>"""
 
 

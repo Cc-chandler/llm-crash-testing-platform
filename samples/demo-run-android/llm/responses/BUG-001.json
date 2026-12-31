@@ -1,0 +1,14 @@
+{
+  "title": "点击「触发空指针」时对 null 字符串调用 length() 导致崩溃",
+  "severity": "high",
+  "category": "空指针（NullPointerException）",
+  "root_cause": "堆栈顶帧在 com.webtest.crashlab.MainActivity$2.onClick(MainActivity.java:45)：点击「触发空指针」后，s 被赋值为 null，紧接着调用 s.length() 触发 NullPointerException，未被捕获导致进程 FATAL EXCEPTION 退出。",
+  "trigger_condition": "在主界面点击「触发空指针」按钮。",
+  "reproduction_steps": [
+    "安装并启动 CrashLab（com.webtest.crashlab）",
+    "在主界面点击「触发空指针」按钮",
+    "应用立即崩溃退出，logcat 输出 FATAL EXCEPTION: main 与 NullPointerException 栈"
+  ],
+  "suggested_fix": "对可能为空的字符串先判空（s != null 再调用 length()），或在进入 onClick 时做参数校验；重要回调内加统一异常兜底，避免直接崩溃。",
+  "confidence": "high"
+}

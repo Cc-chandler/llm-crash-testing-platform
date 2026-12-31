@@ -243,3 +243,16 @@ h1, h2, h3, h4 { margin: 0; }
   .brand p { display: none; }
   .kv { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ---------- 设备状态条（Android 模式） ---------- */
+.devbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  margin: 10px 0 2px; padding: 7px 10px; border-radius: 8px;
+  background: #f6f8fb; border: 1px solid var(--line);
+  color: #374151; font-size: 12.5px; line-height: 1.5;
+}
+.devbar .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
+.devbar .dot.ok { background: var(--ok); }
+.devbar .dot.run { background: var(--medium); }
+.devbar .dot.err { background: var(--high); }
+.devbar .btn.small { padding: 2px 9px; font-size: 12px; }

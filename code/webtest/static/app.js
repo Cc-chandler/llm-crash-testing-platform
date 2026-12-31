@@ -78,6 +78,8 @@
       $("api-state").innerHTML = '<span class="dot err"></span> 平台连接失败';
     }
 
+    await loadDevice();
+
     try {
       const ex = await api("/api/examples");
       $("examples").innerHTML = ex.map((e) =>
@@ -87,6 +89,37 @@
     } catch (e) { /* 示例目录缺失不影响使用 */ }
 
     await loadHistory(true);
+  }
+
+  async function loadDevice() {
+    const bar = $("device-bar");
+    if (!bar) return;
+    try {
+      const d = await api("/api/device");
+      const ready = (d.devices || []).filter((x) => x.state === "device");
+      if (ready.length) {
+        bar.innerHTML = '<span class="dot ok"></span> Android 设备已连接：<b class="mono">' +
+          esc(ready.map((x) => x.serial).join(" / ")) + "</b>";
+      } else if (d.emulator) {
+        bar.innerHTML = '<span class="dot run"></span> 未检测到设备（将自动启动模拟器 <b class="mono">' +
+          esc(d.avd) + "</b>）" +
+          '<button type="button" class="btn ghost small" id="dev-start">现在启动模拟器</button>';
+        $("dev-start").onclick = startDevice;
+      } else {
+        bar.innerHTML = '<span class="dot err"></span> 未检测到设备，且找不到模拟器（emulator.exe）。' +
+          "请连接真机并开启 USB 调试，或安装 Android SDK 模拟器。";
+      }
+    } catch (e) { bar.innerHTML = ""; }
+  }
+
+  async function startDevice() {
+    const btn = $("dev-start");
+    if (btn) { btn.disabled = true; btn.textContent = "模拟器启动中（约 30 秒）…"; }
+    try {
+      const r = await api("/api/device/start", { method: "POST" });
+      toast("模拟器已就绪：" + r.serial);
+    } catch (e) { toast(e.message); }
+    await loadDevice();
   }
 
   async function loadHistory(loadLatest) {
@@ -235,14 +268,16 @@
     bugs.forEach((b) => { c[b.severity] = (c[b.severity] || 0) + 1; });
     const analyzed = bugs.filter((b) => b.analysis).length;
     const s = run.summary || {};
+    const isAndroid = run.target_mode === "android";
 
     $("report-section").hidden = false;
     $("summary").innerHTML =
       fact("待测目录", run.target_dir || "—", "wide mono", run.target_dir) +
-      fact("站点地址", run.base_url || "—", "wide mono") +
+      (isAndroid ? fact("测试设备", run.device || "—", "wide mono")
+                 : fact("站点地址", run.base_url || "—", "wide mono")) +
       fact("探索步数", (s.steps_done !== undefined ? s.steps_done : (run.progress && run.progress.step) || 0) +
            " / " + ((run.options && run.options.steps) || "—")) +
-      fact("访问页面", String((s.urls_visited || []).length)) +
+      fact(isAndroid ? "覆盖界面" : "访问页面", String((s.urls_visited || []).length)) +
       fact("耗时", (s.elapsed_sec !== undefined ? s.elapsed_sec : "—") + " s") +
       fact("发现 Bug", String(bugs.length), "accent") +
       fact("高 / 中 / 低", c.high + " / " + c.medium + " / " + c.low) +
@@ -259,7 +294,9 @@
     }
     if (!bugs.length) {
       $("bugs").innerHTML = run.status === "done"
-        ? '<div class="empty">本次探索未捕获到运行时错误（pageerror / console.error / 请求失败 / 5xx / 页面崩溃）。<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span></div>'
+        ? (isAndroid
+            ? '<div class="empty">本次探索未捕获到应用崩溃 / ANR（logcat 中的 FATAL EXCEPTION / ANR in）。<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span></div>'
+            : '<div class="empty">本次探索未捕获到运行时错误（pageerror / console.error / 请求失败 / 5xx / 页面崩溃）。<br><span>注意：这只说明「未发现硬错误」，不等于软件没有缺陷。</span></div>')
         : '<div class="empty">运行中，暂未发现错误…</div>';
       return;
     }
@@ -310,7 +347,8 @@
           '<span class="badge">' + esc(b.kind_label || b.kind) + "</span>" +
           '<span class="badge">触发 ' + (b.count || 1) + " 次</span>" +
         "</div></div>" +
-      '<div class="meta">出错页面 <span class="mono">' + esc(b.url || "—") + "</span> · 首次触发第 " +
+      '<div class="meta">' + (currentRun && currentRun.target_mode === "android" ? "出错界面 " : "出错页面 ") +
+        '<span class="mono">' + esc(b.url || "—") + "</span> · 首次触发第 " +
         esc(b.step) + ' 步 · 签名 <span class="mono">' + esc(b.signature || "") + "</span></div>" +
       '<pre class="msg">' + esc((b.message || "").trim()) + "</pre>" +
       (stack ? '<details class="fold"><summary>查看堆栈</summary><pre>' + esc(stack) + "</pre></details>" : "") +

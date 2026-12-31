@@ -1,0 +1,36 @@
+2026-12-31 16:13:41 目标目录：C:\Users\86184\WorkBuddy\2026-09-07-21-12-14\web-testing-platform\code\examples\android-crashlab
+2026-12-31 16:13:41 检测到 .apk：使用 Android 执行引擎（adb + uiautomator2）
+2026-12-31 16:13:43 设备已连接：emulator-5554（Android API 33）
+2026-12-31 16:13:43 解析并安装 CrashLab.apk …
+2026-12-31 16:13:44 包名：com.webtest.crashlab
+2026-12-31 16:13:50 [1/20] 点击「触发空指针」 ｜ com.webtest.crashlab · （应用不在前台） ｜ 已发现 0 个 bug
+2026-12-31 16:13:52 [!] 捕获崩溃：FATAL EXCEPTION: main | java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String
+2026-12-31 16:13:58 [2] 系统弹窗：关闭系统崩溃提示弹窗
+2026-12-31 16:13:58 [2/20] （关闭系统崩溃提示弹窗） ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 1 个 bug
+2026-12-31 16:14:03 [3/20] 点击「正常操作」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 1 个 bug
+2026-12-31 16:14:06 [4/20] 点击「触发数组越界」 ｜ com.webtest.crashlab · （应用不在前台） ｜ 已发现 1 个 bug
+2026-12-31 16:14:07 [!] 捕获崩溃：FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
+2026-12-31 16:14:12 [5/20] 点击「触发数组越界」 ｜ com.webtest.crashlab · （应用不在前台） ｜ 已发现 2 个 bug
+2026-12-31 16:14:13 [!] 捕获崩溃：FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
+2026-12-31 16:14:17 [6/20] 点击「正常操作」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:14:20 [7/20] 点击「触发空指针」 ｜ com.webtest.crashlab · （应用不在前台） ｜ 已发现 2 个 bug
+2026-12-31 16:14:21 [!] 捕获崩溃：FATAL EXCEPTION: main | java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String
+2026-12-31 16:14:26 [8/20] 点击「触发数组越界」 ｜ com.webtest.crashlab · （应用不在前台） ｜ 已发现 2 个 bug
+2026-12-31 16:14:27 [!] 捕获崩溃：FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
+2026-12-31 16:14:32 [9/20] 点击「正常操作」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:14:35 [10/20] 上滑（滚动列表） ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:14:37 [11/20] 点击「已点击 #1798704872」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:14:39 [12/20] 点击「触发空指针」 ｜ com.webtest.crashlab · （应用不在前台） ｜ 已发现 2 个 bug
+2026-12-31 16:14:40 [!] 捕获崩溃：FATAL EXCEPTION: main | java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String
+2026-12-31 16:14:45 [13/20] 点击「正常操作」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:14:47 [14/20] 点击「已点击 #1798704884」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:14:49 [15/20] 点击「已点击 #1798704886」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:14:51 [16/20] 点击「已点击 #1798704888」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:14:53 [17/20] 点击「触发数组越界」 ｜ com.webtest.crashlab · （应用不在前台） ｜ 已发现 2 个 bug
+2026-12-31 16:14:54 [!] 捕获崩溃：FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
+2026-12-31 16:15:00 [18/20] 点击「触发数组越界」 ｜ com.webtest.crashlab · （应用不在前台） ｜ 已发现 2 个 bug
+2026-12-31 16:15:01 [!] 捕获崩溃：FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
+2026-12-31 16:15:06 [19/20] 点击「正常操作」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:15:08 [20/20] 点击「已点击 #1798704905」 ｜ com.webtest.crashlab · com.webtest.crashlab.MainActivity ｜ 已发现 2 个 bug
+2026-12-31 16:15:09 Android 探索完成：20 步，1 个应用，2 个 Bug，88.6 秒
+2026-12-31 16:15:09 探索完成：步数 20，应用 1 个，耗时 88.6 秒，发现 Bug 2 个

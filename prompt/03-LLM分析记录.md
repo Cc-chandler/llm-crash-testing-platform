@@ -1,9 +1,216 @@
 # 运行时 LLM 分析记录（提示词 → 返回 JSON）
-> 运行编号：`run-20261231-113624-12ea`　大模型：WorkBuddy 内置智能体（本 Agent）
-> 说明：本文件由平台落盘的真实文件生成——提示词来自 `llm/requests/BUG-xxx.md`，返回来自 `llm/responses/BUG-xxx.json`（`samples/demo-run/` 下有同一份副本）。
-> 待测站点：`code/examples/buggy-todo`（40 步，seed 2026，无头模式，耗时约 14 秒）
 
-## 汇总
+本文件记录平台运行时「Agent 在环」模式的完整证据：提示词由平台的 `llm.build_prompt()` 生成并落盘到 `code/runs/<run_id>/llm/requests/BUG-xxx.md`；本 Agent 阅读证据后返回 JSON，经 `POST /api/runs/{id}/llm/response` 回填（落盘到 `llm/responses/BUG-xxx.json`）。大模型 = WorkBuddy 内置智能体（本 Agent）。
+
+## 一、Android 模式（本次交付的演示）
+
+- 运行编号：`run-20261231-161340-d6a4`
+- 待测目录：`code/examples/android-crashlab`（内含 `CrashLab.apk`，包名 `com.webtest.crashlab`）
+- 设备：`emulator-5554`（AVD `wt_api33`，Android API 33）
+- 参数：20 步、随机种子 2026、无头模式；耗时 88.6 秒
+- 结果：2 个 Bug，均已被 LLM 分析（`pending_llm = []`）
+- 原始产物：`samples/demo-run-android/`（`report.html` / `report.md` / `bugs.json` / `screenshots/` / `llm/`）
+
+### 汇总
+
+| 编号 | 类型 | 触发次数 | 出错界面 | 严重性（LLM） | LLM 标题 |
+|---|---|---|---|---|---|
+| BUG-001 | crash（应用崩溃） | 3 | com.webtest.crashlab / .MainActivity | high | 点击「触发空指针」时对 null 字符串调用 length() 导致崩溃 |
+| BUG-002 | crash（应用崩溃） | 5 | com.webtest.crashlab / .MainActivity | high | 点击「触发数组越界」写入下标 10 导致崩溃 |
+
+---
+
+### BUG-001 · 点击「触发空指针」时对 null 字符串调用 length() 导致崩溃
+
+**平台证据摘要**：`应用崩溃`（`crash`）；错误消息 `FATAL EXCEPTION: main | java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.length()' on a null object reference`；出错的 Java 堆栈顶帧 `MainActivity.java:45`；首次触发第 2 步，累计 3 次；出错界面 `com.webtest.crashlab / .MainActivity`；触发序列：点击「触发空指针」。
+
+#### 提示词（发给大模型，即 `llm/requests/BUG-001.md`）
+
+```text
+你是一名资深 Android 质量工程师，正在协助一个自动化测试平台分析应用崩溃日志。
+请根据下面的证据，判断这个错误是否真实缺陷，并给出根因、触发条件、最小复现步骤和修复建议。
+
+【待测对象】
+- 待测目录：C:\Users\86184\WorkBuddy\2026-09-07-21-12-14\web-testing-platform\code\examples\android-crashlab
+- 应用包名：com.webtest.crashlab
+- 测试设备：emulator-5554
+- 出错界面：com.webtest.crashlab / .MainActivity
+
+【错误证据】
+- 错误编号：BUG-001
+- 错误类型：应用崩溃（crash）
+- 错误消息：
+FATAL EXCEPTION: main | java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.length()' on a null object reference
+- logcat 崩溃日志：
+E AndroidRuntime: FATAL EXCEPTION: main
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: Process: com.webtest.crashlab, PID: 14916
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.length()' on a null object reference
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at com.webtest.crashlab.MainActivity$2.onClick(MainActivity.java:45)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.view.View.performClick(View.java:7506)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.view.View.performClickInternal(View.java:7483)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:29334)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-31 16:13:49.867 14916 14916 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-31 16:13:49.879   607  6970 W ActivityTaskManager:   Force finishing activity com.webtest.crashlab/.MainActivity
+12-31 16:13:50.048   607   629 I ActivityManager: Showing crash dialog for package com.webtest.crashlab u0
+12-31 16:13:50.056   607   629 W Looper  : Slow dispatch took 111ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=1
+12-31 16:13:50.191   607   629 D CoreBackPreview: Window{ef5d6d0 u0 Application Error: com.webtest.crashlab}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@b794685, mPriority=0}
+12-31 16:13:50.225   607   629 W Looper  : Slow dispatch took 168ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.ErrorDialogController$$ExternalSyntheticLambda3@8cc601 m=0
+12-31 16:13:50.399   607   631 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{2d07b03 u0 com.webtest.crashlab/.MainActivity} t97 f}}
+12-31 16:13:50.435   607   631 W ActivityTaskManager: Activity pause timeout for ActivityRecord{2d07b03 u0 com.webtest.crashlab/.MainActivity} t97 f}}
+12-31 16:13:50.851   607   607 W AccessibilityManagerService:  wait for adding window timeout: 455
+- 首次触发：第 2 步
+- 累计触发次数：3
+- 触发前的操作序列（最后一条紧邻错误发生）：
+  1. 点击「触发空指针」
+
+【输出要求】
+只输出一个 JSON 对象（不要 Markdown 代码块、不要多余解释），字段如下：
+{
+  "title": "一句话概括该 bug（≤40字，中文）",
+  "severity": "high | medium | low",
+  "category": "错误分类（如：空指针、非法状态、资源缺失、ANR、权限问题、类型转换等）",
+  "root_cause": "根因分析，2-4 句，指出最可能的类/方法与原因",
+  "trigger_condition": "触发条件，一句话",
+  "reproduction_steps": ["步骤1", "步骤2", "..."],
+  "suggested_fix": "修复建议，1-3 句",
+  "confidence": "high | medium | low"
+}
+```
+
+#### 大模型返回（JSON，即 `llm/responses/BUG-001.json`）
+
+```json
+{
+  "title": "点击「触发空指针」时对 null 字符串调用 length() 导致崩溃",
+  "severity": "high",
+  "category": "空指针（NullPointerException）",
+  "root_cause": "堆栈顶帧在 com.webtest.crashlab.MainActivity$2.onClick(MainActivity.java:45)：点击「触发空指针」后，s 被赋值为 null，紧接着调用 s.length() 触发 NullPointerException，未被捕获导致进程 FATAL EXCEPTION 退出。",
+  "trigger_condition": "在主界面点击「触发空指针」按钮。",
+  "reproduction_steps": [
+    "安装并启动 CrashLab（com.webtest.crashlab）",
+    "在主界面点击「触发空指针」按钮",
+    "应用立即崩溃退出，logcat 输出 FATAL EXCEPTION: main 与 NullPointerException 栈"
+  ],
+  "suggested_fix": "对可能为空的字符串先判空（s != null 再调用 length()），或在进入 onClick 时做参数校验；重要回调内加统一异常兜底，避免直接崩溃。",
+  "confidence": "high"
+}
+```
+
+#### 回填后的效果
+
+- 标题：`FATAL EXCEPTION: main | java.lang.NullPointerException: Atte…` → `点击「触发空指针」时对 null 字符串调用 length() 导致崩溃`
+- 严重性：high（来源：llm）；分类：空指针（NullPointerException）；置信度：high
+- 平台把 `analysis` 写入 `bugs.json`，刷新 `report.md` / `report.html` 与界面卡片，`pending_llm` 中移除 BUG-001
+
+---
+
+### BUG-002 · 点击「触发数组越界」写入下标 10 导致崩溃
+
+**平台证据摘要**：`应用崩溃`（`crash`）；错误消息 `FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsException: length=3; index=10`；出错的 Java 堆栈顶帧 `MainActivity.java:55`；首次触发第 5 步，累计 5 次；出错界面 `com.webtest.crashlab / .MainActivity`；触发序列：点击「正常操作」 → 点击「触发数组越界」。
+
+#### 提示词（发给大模型，即 `llm/requests/BUG-002.md`）
+
+```text
+你是一名资深 Android 质量工程师，正在协助一个自动化测试平台分析应用崩溃日志。
+请根据下面的证据，判断这个错误是否真实缺陷，并给出根因、触发条件、最小复现步骤和修复建议。
+
+【待测对象】
+- 待测目录：C:\Users\86184\WorkBuddy\2026-09-07-21-12-14\web-testing-platform\code\examples\android-crashlab
+- 应用包名：com.webtest.crashlab
+- 测试设备：emulator-5554
+- 出错界面：com.webtest.crashlab / .MainActivity
+
+【错误证据】
+- 错误编号：BUG-002
+- 错误类型：应用崩溃（crash）
+- 错误消息：
+FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
+- logcat 崩溃日志：
+E AndroidRuntime: FATAL EXCEPTION: main
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: Process: com.webtest.crashlab, PID: 15122
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: java.lang.ArrayIndexOutOfBoundsException: length=3; index=10
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at com.webtest.crashlab.MainActivity$3.onClick(MainActivity.java:55)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.view.View.performClick(View.java:7506)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.view.View.performClickInternal(View.java:7483)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:29334)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-31 16:14:05.335 15122 15122 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-31 16:14:05.355   607  6358 W ActivityTaskManager:   Force finishing activity com.webtest.crashlab/.MainActivity
+12-31 16:14:05.488   607   959 I ActivityManager: Process com.webtest.crashlab (pid 15122) has died: fg  TOP 
+12-31 16:14:05.510   607  1811 I WindowManager: WIN DEATH: Window{6c8859d u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity}
+12-31 16:14:05.598   607   632 W WindowManager: Failed to deliver inset state change to w=Window{6c8859d u0 com.webtest.crashlab/com.webtest.crashlab.MainActivity EXITING}
+12-31 16:14:05.598   607   632 W WindowManager: android.os.DeadObjectException
+12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 16:14:05.598   607   632 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-31 16:14:05.598   607   632 W WindowManager: 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:473)
+…（日志已截断，共 66 行）
+- 首次触发：第 5 步
+- 累计触发次数：5
+- 触发前的操作序列（最后一条紧邻错误发生）：
+  1. 点击「正常操作」
+  2. 点击「触发数组越界」
+
+【输出要求】
+只输出一个 JSON 对象（不要 Markdown 代码块、不要多余解释），字段如下：
+{
+  "title": "一句话概括该 bug（≤40字，中文）",
+  "severity": "high | medium | low",
+  "category": "错误分类（如：空指针、非法状态、资源缺失、ANR、权限问题、类型转换等）",
+  "root_cause": "根因分析，2-4 句，指出最可能的类/方法与原因",
+  "trigger_condition": "触发条件，一句话",
+  "reproduction_steps": ["步骤1", "步骤2", "..."],
+  "suggested_fix": "修复建议，1-3 句",
+  "confidence": "high | medium | low"
+}
+```
+
+#### 大模型返回（JSON，即 `llm/responses/BUG-002.json`）
+
+```json
+{
+  "title": "点击「触发数组越界」写入下标 10 导致崩溃",
+  "severity": "high",
+  "category": "数组越界（ArrayIndexOutOfBoundsException）",
+  "root_cause": "堆栈顶帧在 com.webtest.crashlab.MainActivity$3.onClick(MainActivity.java:55)：创建长度为 3 的 int 数组后执行 a[10] = 1，下标 10 超出数组长度 3，抛 ArrayIndexOutOfBoundsException: length=3; index=10，进程崩溃。",
+  "trigger_condition": "在主界面点击「触发数组越界」按钮。",
+  "reproduction_steps": [
+    "安装并启动 CrashLab（com.webtest.crashlab）",
+    "在主界面点击「触发数组越界」按钮",
+    "应用立即崩溃退出，logcat 输出 FATAL EXCEPTION: main 与 ArrayIndexOutOfBoundsException 栈"
+  ],
+  "suggested_fix": "写入前校验下标（0 <= i < a.length）或使用 ArrayList 等带边界检查的集合；为数组操作补充单元测试覆盖边界值。",
+  "confidence": "high"
+}
+```
+
+#### 回填后的效果
+
+- 标题：`FATAL EXCEPTION: main | java.lang.ArrayIndexOutOfBoundsExcep…` → `点击「触发数组越界」写入下标 10 导致崩溃`
+- 严重性：high（来源：llm）；分类：数组越界（ArrayIndexOutOfBoundsException）；置信度：high
+- 平台把 `analysis` 写入 `bugs.json`，刷新 `report.md` / `report.html` 与界面卡片，`pending_llm` 中移除 BUG-002
+
+---
+
+## 二、网页模式（历史演示记录，同一平台、同一套 LLM 闭环）
+
+> 运行编号：`run-20261231-113624-12ea`；待测站点：`code/examples/buggy-todo`（40 步，seed 2026，无头模式，约 14 秒）；原始产物见 `samples/demo-run/`。
+
+### 汇总
 
 | 编号 | 类型 | 触发次数 | 严重性（LLM） | LLM 标题 |
 |---|---|---|---|---|
@@ -14,11 +221,11 @@
 
 ---
 
-## BUG-001 · 导出 JSON 时读取空值 length 抛空指针异常
+### BUG-001 · 导出 JSON 时读取空值 length 抛空指针异常
 
 **平台证据摘要**：错误消息 `Cannot read properties of null (reading 'length')`；堆栈顶帧 `at HTMLButtonElement.exportJson (http://127.0.0.1:60797/app.js:79:22)`；首次触发第 2 步；复现轨迹：button 「已完成」 → button#export-btn 「导出 JSON」
 
-### 提示词（发给大模型）
+#### 提示词（发给大模型）
 
 ```text
 你是一名资深 Web 前端质量工程师，正在协助一个自动化测试平台分析运行时错误。
@@ -58,7 +265,7 @@ TypeError: Cannot read properties of null (reading 'length')
 }
 ```
 
-### 大模型返回（JSON）
+#### 大模型返回（JSON）
 
 ```json
 {
@@ -77,7 +284,7 @@ TypeError: Cannot read properties of null (reading 'length')
 }
 ```
 
-### 回填后的效果
+#### 回填后的效果
 
 - 标题：`Cannot read properties of null (reading 'length')` → `导出 JSON 时读取空值 length 抛空指针异常`
 - 严重性：high（来源：llm）
@@ -85,11 +292,11 @@ TypeError: Cannot read properties of null (reading 'length')
 
 ---
 
-## BUG-002 · 同步云端失败只打 console.error，界面无任何反馈
+### BUG-002 · 同步云端失败只打 console.error，界面无任何反馈
 
 **平台证据摘要**：错误消息 `SyncService: 未配置云端端点，同步失败 (code=E_NO_ENDPOINT)`；堆栈顶帧 ``；首次触发第 13 步；复现轨迹：直接打开 http://127.0.0.1:60797/index.html → button#sync-btn 「同步云端」
 
-### 提示词（发给大模型）
+#### 提示词（发给大模型）
 
 ```text
 你是一名资深 Web 前端质量工程师，正在协助一个自动化测试平台分析运行时错误。
@@ -128,7 +335,7 @@ at http://127.0.0.1:60797/app.js:84:11
 }
 ```
 
-### 大模型返回（JSON）
+#### 大模型返回（JSON）
 
 ```json
 {
@@ -147,7 +354,7 @@ at http://127.0.0.1:60797/app.js:84:11
 }
 ```
 
-### 回填后的效果
+#### 回填后的效果
 
 - 标题：`SyncService: 未配置云端端点，同步失败 (code=E_NO_ENDPOINT)` → `同步云端失败只打 console.error，界面无任何反馈`
 - 严重性：medium（来源：llm）
@@ -155,11 +362,11 @@ at http://127.0.0.1:60797/app.js:84:11
 
 ---
 
-## BUG-003 · 任务列表为空时点击「统计」读取 undefined.text 崩溃
+### BUG-003 · 任务列表为空时点击「统计」读取 undefined.text 崩溃
 
 **平台证据摘要**：错误消息 `Cannot read properties of undefined (reading 'text')`；堆栈顶帧 `at HTMLButtonElement.showStats (http://127.0.0.1:60797/app.js:67:63)`；首次触发第 17 步；复现轨迹：a 「回到任务清单」 → button 「未完成」 → button#stats-btn 「统计」
 
-### 提示词（发给大模型）
+#### 提示词（发给大模型）
 
 ```text
 你是一名资深 Web 前端质量工程师，正在协助一个自动化测试平台分析运行时错误。
@@ -203,7 +410,7 @@ TypeError: Cannot read properties of undefined (reading 'text')
 }
 ```
 
-### 大模型返回（JSON）
+#### 大模型返回（JSON）
 
 ```json
 {
@@ -222,7 +429,7 @@ TypeError: Cannot read properties of undefined (reading 'text')
 }
 ```
 
-### 回填后的效果
+#### 回填后的效果
 
 - 标题：`Cannot read properties of undefined (reading 'text')` → `任务列表为空时点击「统计」读取 undefined.text 崩溃`
 - 严重性：high（来源：llm）
@@ -230,11 +437,11 @@ TypeError: Cannot read properties of undefined (reading 'text')
 
 ---
 
-## BUG-004 · 空输入提交时访问不存在的提示元素 focus 崩溃
+### BUG-004 · 空输入提交时访问不存在的提示元素 focus 崩溃
 
 **平台证据摘要**：错误消息 `Cannot read properties of null (reading 'focus')`；堆栈顶帧 `at addTodo (http://127.0.0.1:60797/app.js:48:41)`；首次触发第 25 步；复现轨迹：button#clear-done 「清除已完成」 → button#export-btn 「导出 JSON」 → button#add-btn 「添加」
 
-### 提示词（发给大模型）
+#### 提示词（发给大模型）
 
 ```text
 你是一名资深 Web 前端质量工程师，正在协助一个自动化测试平台分析运行时错误。
@@ -287,7 +494,7 @@ TypeError: Cannot read properties of null (reading 'focus')
 }
 ```
 
-### 大模型返回（JSON）
+#### 大模型返回（JSON）
 
 ```json
 {
@@ -306,7 +513,7 @@ TypeError: Cannot read properties of null (reading 'focus')
 }
 ```
 
-### 回填后的效果
+#### 回填后的效果
 
 - 标题：`Cannot read properties of null (reading 'focus')` → `空输入提交时访问不存在的提示元素 focus 崩溃`
 - 严重性：high（来源：llm）

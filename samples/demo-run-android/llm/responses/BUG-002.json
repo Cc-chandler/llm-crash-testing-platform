@@ -1,0 +1,14 @@
+{
+  "title": "点击「触发数组越界」写入下标 10 导致崩溃",
+  "severity": "high",
+  "category": "数组越界（ArrayIndexOutOfBoundsException）",
+  "root_cause": "堆栈顶帧在 com.webtest.crashlab.MainActivity$3.onClick(MainActivity.java:55)：创建长度为 3 的 int 数组后执行 a[10] = 1，下标 10 超出数组长度 3，抛 ArrayIndexOutOfBoundsException: length=3; index=10，进程崩溃。",
+  "trigger_condition": "在主界面点击「触发数组越界」按钮。",
+  "reproduction_steps": [
+    "安装并启动 CrashLab（com.webtest.crashlab）",
+    "在主界面点击「触发数组越界」按钮",
+    "应用立即崩溃退出，logcat 输出 FATAL EXCEPTION: main 与 ArrayIndexOutOfBoundsException 栈"
+  ],
+  "suggested_fix": "写入前校验下标（0 <= i < a.length）或使用 ArrayList 等带边界检查的集合；为数组操作补充单元测试覆盖边界值。",
+  "confidence": "high"
+}

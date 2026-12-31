@@ -50,6 +50,42 @@ PROMPT_TEMPLATE = """你是一名资深 Web 前端质量工程师，正在协助
 """
 
 
+ANDROID_PROMPT_TEMPLATE = """你是一名资深 Android 质量工程师，正在协助一个自动化测试平台分析应用崩溃日志。
+请根据下面的证据，判断这个错误是否真实缺陷，并给出根因、触发条件、最小复现步骤和修复建议。
+
+【待测对象】
+- 待测目录：{target_dir}
+- 应用包名：{package}
+- 测试设备：{device}
+- 出错界面：{url}
+
+【错误证据】
+- 错误编号：{bug_id}
+- 错误类型：{kind_label}（{kind}）
+- 错误消息：
+{message}
+- logcat 崩溃日志：
+{stack}
+- 首次触发：第 {step} 步
+- 累计触发次数：{count}
+- 触发前的操作序列（最后一条紧邻错误发生）：
+{trail}
+
+【输出要求】
+只输出一个 JSON 对象（不要 Markdown 代码块、不要多余解释），字段如下：
+{{
+  "title": "一句话概括该 bug（≤40字，中文）",
+  "severity": "high | medium | low",
+  "category": "错误分类（如：空指针、非法状态、资源缺失、ANR、权限问题、类型转换等）",
+  "root_cause": "根因分析，2-4 句，指出最可能的类/方法与原因",
+  "trigger_condition": "触发条件，一句话",
+  "reproduction_steps": ["步骤1", "步骤2", "..."],
+  "suggested_fix": "修复建议，1-3 句",
+  "confidence": "high | medium | low"
+}}
+"""
+
+
 def api_config():
     """读取 OpenAI 兼容接口配置；未配置返回 None。"""
     key = os.environ.get("WEBTEST_LLM_API_KEY", "").strip()
@@ -66,6 +102,24 @@ def build_prompt(run, bug):
     trail = bug.get("trail") or []
     trail_txt = "\n".join(f"  {i + 1}. {t}" for i, t in enumerate(trail)) if trail else "  （无记录）"
     stack = bug.get("stack") or ""
+    if run.get("target_mode") == "android":
+        extra = bug.get("extra") or {}
+        lines = stack.splitlines()
+        stack_short = "\n".join(lines[:24]) + ("\n…（日志已截断，共 %d 行）" % len(lines) if len(lines) > 24 else "")
+        return ANDROID_PROMPT_TEMPLATE.format(
+            target_dir=run.get("target_dir", ""),
+            package=extra.get("package", "") or "（未知包名）",
+            device=extra.get("device") or run.get("device") or "（模拟器/真机）",
+            url=bug.get("url", ""),
+            bug_id=bug.get("id", ""),
+            kind_label=bug.get("kind_label", ""),
+            kind=bug.get("kind", ""),
+            message=(bug.get("message", "") or "").strip(),
+            stack=stack_short if stack.strip() else "（无 logcat 日志）",
+            step=bug.get("step", "?"),
+            count=bug.get("count", 1),
+            trail=trail_txt,
+        )
     return PROMPT_TEMPLATE.format(
         target_dir=run.get("target_dir", ""),
         base_url=run.get("base_url", ""),

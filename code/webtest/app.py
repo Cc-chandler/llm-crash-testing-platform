@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import __version__, llm, report, store
+from . import __version__, android_engine, llm, report, store
 from .runner import execute_run
 from .util import read_json, write_json
 
@@ -36,8 +36,9 @@ app = FastAPI(title="WebTest", version=__version__)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 EXAMPLE_DESC = {
-    "buggy-todo": "含 4 个已知缺陷的任务清单站",
-    "clean-site": "无缺陷对照站（验证不误报）",
+    "buggy-todo": "含 4 个已知缺陷的任务清单站（网页）",
+    "clean-site": "无缺陷对照站（网页，验证不误报）",
+    "android-crashlab": "含 2 个可触发崩溃按钮的 Android 演示应用",
 }
 
 
@@ -124,7 +125,33 @@ def index():
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "version": __version__, "llm_api": bool(llm.api_config())}
+    st = android_engine.device_info()
+    return {"ok": True, "version": __version__, "llm_api": bool(llm.api_config()),
+            "device": {"adb": st["adb"], "connected": [d for d in st["devices"] if d["state"] == "device"],
+                       "emulator": bool(st["emulator"]), "avd": st["avd"]}}
+
+
+@app.get("/api/device")
+def device():
+    st = android_engine.device_info()
+    return {"adb": st["adb"], "devices": st["devices"], "emulator": st["emulator"], "avd": st["avd"]}
+
+
+@app.post("/api/device/start")
+def device_start():
+    """启动默认 AVD 并等它开机完成（模拟器已开时直接返回）。"""
+    st = android_engine.device_info()
+    ready = [d for d in st["devices"] if d["state"] == "device"]
+    if ready:
+        return {"ok": True, "serial": ready[0]["serial"], "already": True}
+    if not st["emulator"]:
+        raise HTTPException(status_code=400,
+                            detail="找不到 emulator.exe：请先安装 Android SDK 的 emulator 与一个 AVD（见 readme「模拟器准备」）。")
+    try:
+        serial = android_engine.start_emulator(headless=True)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    return {"ok": True, "serial": serial, "already": False}
 
 
 @app.get("/api/examples")
@@ -132,7 +159,8 @@ def examples():
     out = []
     if EXAMPLES_DIR.is_dir():
         for d in sorted(EXAMPLES_DIR.iterdir()):
-            if d.is_dir() and ((d / "index.html").is_file() or (d / "webtest.json").is_file()):
+            if d.is_dir() and ((d / "index.html").is_file() or (d / "webtest.json").is_file()
+                               or android_engine.has_apks(d)):
                 out.append({"name": d.name, "path": str(d), "desc": EXAMPLE_DESC.get(d.name, "")})
     return out
 
@@ -154,6 +182,12 @@ def create_run(body: RunCreate):
         raise HTTPException(status_code=400, detail=f"目录不存在：{p}")
     if not p.is_dir():
         raise HTTPException(status_code=400, detail=f"不是目录：{p}")
+    is_android = android_engine.has_apks(p)
+    is_web = (p / "index.html").is_file() or (p / "webtest.json").is_file()
+    if not is_android and not is_web:
+        raise HTTPException(status_code=400,
+                            detail="目录里既没有 .apk（Android 应用），也没有 index.html / webtest.json（网页项目）。"
+                                   "请把待测 APK 放进该目录，或选择网页项目目录。")
     steps = max(1, min(500, int(body.steps or 40)))
     run = manager.start(str(p.resolve()), steps, body.seed, body.headless)
     return _detail(run["id"])

@@ -1,0 +1,170 @@
+[
+  {
+    "seq": 1,
+    "action": "ui",
+    "desc": "点击「触发空指针」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 2,
+    "action": "system",
+    "desc": "关闭系统崩溃提示弹窗",
+    "ok": true,
+    "package": "permissioncontroller",
+    "activity": ""
+  },
+  {
+    "seq": 2,
+    "action": "ui",
+    "desc": "（关闭系统崩溃提示弹窗）",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 3,
+    "action": "ui",
+    "desc": "点击「正常操作」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 4,
+    "action": "ui",
+    "desc": "点击「触发数组越界」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 5,
+    "action": "ui",
+    "desc": "点击「触发数组越界」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 6,
+    "action": "ui",
+    "desc": "点击「正常操作」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 7,
+    "action": "ui",
+    "desc": "点击「触发空指针」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 8,
+    "action": "ui",
+    "desc": "点击「触发数组越界」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 9,
+    "action": "ui",
+    "desc": "点击「正常操作」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 10,
+    "action": "ui",
+    "desc": "上滑（滚动列表）",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 11,
+    "action": "ui",
+    "desc": "点击「已点击 #1798704872」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 12,
+    "action": "ui",
+    "desc": "点击「触发空指针」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 13,
+    "action": "ui",
+    "desc": "点击「正常操作」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 14,
+    "action": "ui",
+    "desc": "点击「已点击 #1798704884」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 15,
+    "action": "ui",
+    "desc": "点击「已点击 #1798704886」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 16,
+    "action": "ui",
+    "desc": "点击「已点击 #1798704888」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 17,
+    "action": "ui",
+    "desc": "点击「触发数组越界」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 18,
+    "action": "ui",
+    "desc": "点击「触发数组越界」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.android.launcher3.uioverrides.QuickstepLauncher"
+  },
+  {
+    "seq": 19,
+    "action": "ui",
+    "desc": "点击「正常操作」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  },
+  {
+    "seq": 20,
+    "action": "ui",
+    "desc": "点击「已点击 #1798704905」",
+    "ok": true,
+    "package": "com.webtest.crashlab",
+    "activity": "com.webtest.crashlab.MainActivity"
+  }
+]
