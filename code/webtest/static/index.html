@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebTest · 网页应用自动测试平台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">W</div>
+    <div>
+      <h1>WebTest <span class="ver">网页应用自动测试平台</span></h1>
+      <p>输入待测软件目录 → 浏览器动态探索 → 捕获崩溃与运行时错误 → 大模型根因分析 → Bug 报告</p>
+    </div>
+  </div>
+  <div class="top-meta" id="api-state"><span class="dot run"></span> 正在连接平台…</div>
+</header>
+
+<main class="layout">
+  <aside class="col-left">
+    <section class="card">
+      <h2><span class="step-no">1</span>选择待测软件</h2>
+      <label class="field-label" for="target">待测站点目录（目录内需有 index.html，或用 webtest.json 指定启动命令）</label>
+      <input id="target" class="input" type="text" placeholder="例如：D:\projects\my-web-app" spellcheck="false" autocomplete="off">
+      <div class="chips" id="examples"></div>
+
+      <div class="opts">
+        <div class="opt">
+          <label for="steps">探索步数</label>
+          <input id="steps" class="input" type="number" min="1" max="500" value="40">
+        </div>
+        <div class="opt">
+          <label for="seed">随机种子</label>
+          <input id="seed" class="input" type="number" placeholder="留空 = 随机">
+        </div>
+      </div>
+      <label class="check"><input id="headless" type="checkbox" checked> 无头模式（不弹出浏览器窗口）</label>
+
+      <button id="start" class="btn primary block">开始测试</button>
+      <div id="form-msg" class="form-msg" hidden></div>
+    </section>
+
+    <section class="card" id="progress-card" hidden>
+      <h2><span class="step-no">2</span>运行进度 <span class="status-pill" id="status-pill"></span></h2>
+      <div class="prog-row">
+        <div class="bar"><div id="bar-fill"></div></div>
+        <span class="prog-num" id="prog-num">0 / 0</span>
+      </div>
+      <div class="now" id="now-action"></div>
+      <pre id="log" class="log" hidden></pre>
+      <button id="cancel" class="btn ghost small" hidden>停止探索</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-no">·</span>历史运行</h2>
+      <div id="history" class="history"><div class="muted">暂无记录</div></div>
+    </section>
+  </aside>
+
+  <section class="col-right" id="report-section" hidden>
+    <div class="summary" id="summary"></div>
+    <div class="toolbar">
+      <button id="gen-all" class="btn ghost">生成全部 LLM 提示词</button>
+      <button id="api-analyze" class="btn ghost" hidden>用已配置 API 分析全部</button>
+      <span class="spacer"></span>
+      <a id="link-html" class="btn ghost" target="_blank" rel="noopener">HTML 报告 ↗</a>
+      <a id="link-md" class="btn ghost" target="_blank" rel="noopener">Markdown 报告 ↧</a>
+    </div>
+    <div id="bugs" class="bugs"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modal-title"></h3><button class="icon-btn" id="modal-close" aria-label="关闭">✕</button></div>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "title": "任务列表为空时点击「统计」读取 undefined.text 崩溃",
+  "severity": "high",
+  "category": "空指针/未定义访问（TypeError）",
+  "root_cause": "app.js:67 的 showStats() 用 todos[todos.length - 1] 取最新任务，但没有判断列表是否为空。初始状态或清空后 todos 为空，latest 为 undefined，执行 latest.text.toUpperCase() 抛出 TypeError。",
+  "trigger_condition": "任务列表为空（首次加载、刷新后或清空后）时点击「统计」。",
+  "reproduction_steps": [
+    "打开首页（此时列表为空）",
+    "点击「统计」",
+    "控制台抛出 TypeError，统计结果无法显示"
+  ],
+  "suggested_fix": "计算前先判空：if (!latest) { box.textContent = '暂无任务'; } 否则再读取 latest.text，也可用可选链 latest?.text ?? ''。",
+  "confidence": "high"
+}

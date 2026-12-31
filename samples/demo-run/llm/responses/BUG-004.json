@@ -1,0 +1,14 @@
+{
+  "title": "空输入提交时访问不存在的提示元素 focus 崩溃",
+  "severity": "high",
+  "category": "空指针/未定义访问（TypeError）",
+  "root_cause": "app.js:48 的 addTodo() 在输入为空时调用 document.getElementById('empty-tip').focus()，但页面上的提示元素 id 是 empty-hint，getElementById 返回 null，访问 focus 抛 TypeError。空输入提交必然崩溃，且页面没有任何空输入提示。",
+  "trigger_condition": "输入框为空时点击「添加」或在输入框内按回车。",
+  "reproduction_steps": [
+    "打开首页",
+    "保持输入框为空（或清空后），点击「添加」",
+    "控制台抛出 TypeError，添加失败且界面无提示"
+  ],
+  "suggested_fix": "把 id 改为页面实际存在的 empty-hint，并判空：const tip = document.getElementById('empty-hint'); if (tip) tip.focus();",
+  "confidence": "high"
+}

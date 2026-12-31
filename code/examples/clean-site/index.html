@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanSite · 没有缺陷的对照站点</title>
+  <style>
+    body { margin: 0; font: 14px/1.7 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+           background: #f4f5f7; color: #1f2328; }
+    header { padding: 18px 24px; background: #0f766e; color: #fff; }
+    header h1 { margin: 0; font-size: 18px; }
+    main { max-width: 520px; margin: 28px auto; padding: 0 16px; }
+    input { padding: 8px 10px; border: 1px solid #cfd5df; border-radius: 8px; }
+    button { padding: 8px 14px; border-radius: 8px; border: 1px solid #cfd5df; background: #fff; cursor: pointer; }
+    #greet { margin-top: 14px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <header><h1>CleanSite · 对照站点</h1></header>
+  <main>
+    <p>这是一个没有运行时错误的站点，用来验证平台在正常站点上不会误报。</p>
+    <input id="name" type="text" placeholder="输入你的名字">
+    <button id="greet-btn" type="button">打招呼</button>
+    <button id="toggle-btn" type="button">切换提示</button>
+    <p id="greet">你好，访客！</p>
+    <p><a href="about.html">关于本站</a></p>
+  </main>
+  <script>
+    function greet() {
+      var name = document.getElementById("name").value.trim();
+      document.getElementById("greet").textContent = name ? ("你好，" + name + "！") : "你好，访客！";
+    }
+    function toggleTip() {
+      var el = document.getElementById("greet");
+      el.textContent = el.textContent.indexOf("已切换") === 0 ? "你好，访客！" : "已切换提示文案";
+    }
+    document.getElementById("greet-btn").addEventListener("click", greet);
+    document.getElementById("toggle-btn").addEventListener("click", toggleTip);
+    document.getElementById("name").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") greet();
+    });
+  </script>
+</body>
+</html>

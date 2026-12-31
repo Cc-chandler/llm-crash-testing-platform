@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #f4f5f7; color: #1f2328;
+  font: 14px/1.6 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 22px; background: #2f6fed; color: #fff;
+}
+.topbar h1 { margin: 0; font-size: 18px; }
+.topbar .link { color: #dce6ff; text-decoration: none; font-size: 13px; }
+main { max-width: 560px; margin: 26px auto; padding: 0 16px; }
+#todo-form { display: flex; gap: 8px; }
+#todo-form input {
+  flex: 1; padding: 9px 12px; border: 1px solid #cfd5df; border-radius: 8px; font-size: 14px;
+}
+button {
+  padding: 8px 14px; border: 1px solid #cfd5df; background: #fff; border-radius: 8px;
+  cursor: pointer; font-size: 13px;
+}
+button:hover { background: #eef3ff; border-color: #9db8f5; }
+.hint { color: #8a94a6; font-size: 12px; margin: 6px 2px 14px; }
+.filters { display: flex; gap: 8px; margin-bottom: 12px; }
+#todo-list { list-style: none; padding: 0; margin: 0 0 12px; }
+.todo {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; border: 1px solid #e3e6ec; border-radius: 8px; padding: 9px 12px; margin-bottom: 8px;
+}
+.todo.done .txt { text-decoration: line-through; color: #8a94a6; }
+.count { color: #6b7280; font-size: 12px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.stats { background: #fff; border: 1px solid #e3e6ec; border-radius: 8px; padding: 10px 12px; }
+.hidden { display: none; }

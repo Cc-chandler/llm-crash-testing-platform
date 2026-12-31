@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuggyTodo · 任务清单</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>BuggyTodo</h1>
+    <a class="link" href="about.html">关于本工具</a>
+  </header>
+
+  <main>
+    <form id="todo-form" autocomplete="off">
+      <input id="new-todo" type="text" placeholder="输入任务后回车或点添加">
+      <button id="add-btn" type="submit">添加</button>
+    </form>
+    <p id="empty-hint" class="hint">请输入任务内容</p>
+
+    <div class="filters">
+      <button type="button" class="filter" data-filter="all">全部</button>
+      <button type="button" class="filter" data-filter="active">未完成</button>
+      <button type="button" class="filter" data-filter="done">已完成</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+    <p id="count" class="count"></p>
+
+    <div class="toolbar">
+      <button type="button" id="stats-btn">统计</button>
+      <button type="button" id="clear-done">清除已完成</button>
+      <button type="button" id="export-btn">导出 JSON</button>
+      <button type="button" id="sync-btn">同步云端</button>
+    </div>
+
+    <pre id="stats-box" class="stats hidden"></pre>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

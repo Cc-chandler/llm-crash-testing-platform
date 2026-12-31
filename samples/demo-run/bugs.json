@@ -1,0 +1,277 @@
+[
+  {
+    "id": "BUG-001",
+    "signature": "6bb5631a17",
+    "kind": "js_error",
+    "kind_label": "未捕获异常",
+    "title": "Cannot read properties of null (reading 'length')",
+    "title_llm": "导出 JSON 时读取空值 length 抛空指针异常",
+    "message": "Cannot read properties of null (reading 'length')",
+    "stack": "TypeError: Cannot read properties of null (reading 'length')\n    at HTMLButtonElement.exportJson (http://127.0.0.1:60797/app.js:79:22)",
+    "url": "http://127.0.0.1:60797/",
+    "page_title": "BuggyTodo · 任务清单",
+    "step": 2,
+    "count": 3,
+    "severity": "high",
+    "severity_source": "llm",
+    "first_seen": "2026-12-31 11:36:28",
+    "trail": [
+      "button 「已完成」",
+      "button#export-btn 「导出 JSON」"
+    ],
+    "occurrences": [
+      {
+        "step": 24,
+        "url": "http://127.0.0.1:60797/index.html",
+        "trail": [
+          "直接打开 http://127.0.0.1:60797/index.html",
+          "button#sync-btn 「同步云端」",
+          "a 「关于本工具」",
+          "a 「回到任务清单」",
+          "button 「未完成」",
+          "button#stats-btn 「统计」",
+          "a 「关于本工具」",
+          "a 「返回首页」",
+          "button 「全部」",
+          "button 「已完成」",
+          "button 「已完成」",
+          "button#clear-done 「清除已完成」",
+          "button#export-btn 「导出 JSON」"
+        ]
+      },
+      {
+        "step": 38,
+        "url": "http://127.0.0.1:60797/index.html",
+        "trail": [
+          "button#sync-btn 「同步云端」",
+          "a 「关于本工具」",
+          "a 「回到任务清单」",
+          "button 「未完成」",
+          "button#stats-btn 「统计」",
+          "a 「关于本工具」",
+          "a 「返回首页」",
+          "button 「全部」",
+          "button 「已完成」",
+          "button 「已完成」",
+          "button#clear-done 「清除已完成」",
+          "button#export-btn 「导出 JSON」",
+          "button#add-btn 「添加」",
+          "button 「全部」",
+          "a 「关于本工具」",
+          "a 「返回首页」",
+          "button#stats-btn 「统计」",
+          "填写 input#new-todo 「输入任务后回车或点添加」 = \"12345\"",
+          "button#add-btn 「添加」",
+          "button 「完成」",
+          "button 「撤销」",
+          "button#sync-btn 「同步云端」",
+          "button 「完成」",
+          "button 「未完成」",
+          "button 「已完成」",
+          "button#export-btn 「导出 JSON」"
+        ]
+      }
+    ],
+    "screenshot": "screenshots/BUG-001.png",
+    "analysis": {
+      "title": "导出 JSON 时读取空值 length 抛空指针异常",
+      "severity": "high",
+      "category": "空指针/未定义访问（TypeError）",
+      "root_cause": "app.js:79 的 exportJson 中，raw = JSON.parse(localStorage.getItem('todos'))。应用从未把 todos 写入 localStorage，getItem 返回 null，JSON.parse(null) 结果为 null，随后访问 raw.length 抛出 TypeError。",
+      "trigger_condition": "页面加载后直接点击「导出 JSON」按钮。",
+      "reproduction_steps": [
+        "打开站点首页",
+        "无需任何前置操作，直接点击「导出 JSON」",
+        "控制台抛出 TypeError，导出功能完全不可用"
+      ],
+      "suggested_fix": "读取时兜底为空数组 const raw = JSON.parse(localStorage.getItem('todos') || '[]')，并对无数据的情况给出界面提示。",
+      "confidence": "high"
+    },
+    "extra": {}
+  },
+  {
+    "id": "BUG-002",
+    "signature": "2b98745a88",
+    "kind": "console_error",
+    "kind_label": "控制台错误",
+    "title": "SyncService: 未配置云端端点，同步失败 (code=E_NO_ENDPOINT)",
+    "title_llm": "同步云端失败只打 console.error，界面无任何反馈",
+    "message": "SyncService: 未配置云端端点，同步失败 (code=E_NO_ENDPOINT)",
+    "stack": "at http://127.0.0.1:60797/app.js:84:11",
+    "url": "http://127.0.0.1:60797/index.html",
+    "page_title": "BuggyTodo · 任务清单",
+    "step": 13,
+    "count": 2,
+    "severity": "medium",
+    "severity_source": "llm",
+    "first_seen": "2026-12-31 11:36:31",
+    "trail": [
+      "直接打开 http://127.0.0.1:60797/index.html",
+      "button#sync-btn 「同步云端」"
+    ],
+    "occurrences": [
+      {
+        "step": 34,
+        "url": "http://127.0.0.1:60797/index.html",
+        "trail": [
+          "直接打开 http://127.0.0.1:60797/index.html",
+          "button#sync-btn 「同步云端」",
+          "a 「关于本工具」",
+          "a 「回到任务清单」",
+          "button 「未完成」",
+          "button#stats-btn 「统计」",
+          "a 「关于本工具」",
+          "a 「返回首页」",
+          "button 「全部」",
+          "button 「已完成」",
+          "button 「已完成」",
+          "button#clear-done 「清除已完成」",
+          "button#export-btn 「导出 JSON」",
+          "button#add-btn 「添加」",
+          "button 「全部」",
+          "a 「关于本工具」",
+          "a 「返回首页」",
+          "button#stats-btn 「统计」",
+          "填写 input#new-todo 「输入任务后回车或点添加」 = \"12345\"",
+          "button#add-btn 「添加」",
+          "button 「完成」",
+          "button 「撤销」",
+          "button#sync-btn 「同步云端」"
+        ]
+      }
+    ],
+    "screenshot": "screenshots/BUG-002.png",
+    "analysis": {
+      "title": "同步云端失败只打 console.error，界面无任何反馈",
+      "severity": "medium",
+      "category": "错误处理缺失/控制台错误",
+      "root_cause": "app.js:84 的 syncCloud() 没有实现真正的同步请求，只在控制台输出「未配置云端端点，同步失败 (code=E_NO_ENDPOINT)」，也没有向用户提示。用户点击「同步云端」后界面毫无变化，失败被静默吞掉。",
+      "trigger_condition": "点击「同步云端」按钮。",
+      "reproduction_steps": [
+        "打开站点首页",
+        "点击「同步云端」",
+        "控制台出现错误日志，但页面没有任何提示或状态变化"
+      ],
+      "suggested_fix": "对未配置端点的情况给出界面提示（toast 或禁用按钮并说明原因），或补齐同步接口与失败重试；不要把失败只留在控制台。",
+      "confidence": "high"
+    },
+    "extra": {}
+  },
+  {
+    "id": "BUG-003",
+    "signature": "1cd35427b6",
+    "kind": "js_error",
+    "kind_label": "未捕获异常",
+    "title": "Cannot read properties of undefined (reading 'text')",
+    "title_llm": "任务列表为空时点击「统计」读取 undefined.text 崩溃",
+    "message": "Cannot read properties of undefined (reading 'text')",
+    "stack": "TypeError: Cannot read properties of undefined (reading 'text')\n    at HTMLButtonElement.showStats (http://127.0.0.1:60797/app.js:67:63)",
+    "url": "http://127.0.0.1:60797/index.html",
+    "page_title": "BuggyTodo · 任务清单",
+    "step": 17,
+    "count": 2,
+    "severity": "high",
+    "severity_source": "llm",
+    "first_seen": "2026-12-31 11:36:33",
+    "trail": [
+      "直接打开 http://127.0.0.1:60797/index.html",
+      "button#sync-btn 「同步云端」",
+      "a 「关于本工具」",
+      "a 「回到任务清单」",
+      "button 「未完成」",
+      "button#stats-btn 「统计」"
+    ],
+    "occurrences": [
+      {
+        "step": 29,
+        "url": "http://127.0.0.1:60797/index.html",
+        "trail": [
+          "直接打开 http://127.0.0.1:60797/index.html",
+          "button#sync-btn 「同步云端」",
+          "a 「关于本工具」",
+          "a 「回到任务清单」",
+          "button 「未完成」",
+          "button#stats-btn 「统计」",
+          "a 「关于本工具」",
+          "a 「返回首页」",
+          "button 「全部」",
+          "button 「已完成」",
+          "button 「已完成」",
+          "button#clear-done 「清除已完成」",
+          "button#export-btn 「导出 JSON」",
+          "button#add-btn 「添加」",
+          "button 「全部」",
+          "a 「关于本工具」",
+          "a 「返回首页」",
+          "button#stats-btn 「统计」"
+        ]
+      }
+    ],
+    "screenshot": "screenshots/BUG-003.png",
+    "analysis": {
+      "title": "任务列表为空时点击「统计」读取 undefined.text 崩溃",
+      "severity": "high",
+      "category": "空指针/未定义访问（TypeError）",
+      "root_cause": "app.js:67 的 showStats() 用 todos[todos.length - 1] 取最新任务，但没有判断列表是否为空。初始状态或清空后 todos 为空，latest 为 undefined，执行 latest.text.toUpperCase() 抛出 TypeError。",
+      "trigger_condition": "任务列表为空（首次加载、刷新后或清空后）时点击「统计」。",
+      "reproduction_steps": [
+        "打开首页（此时列表为空）",
+        "点击「统计」",
+        "控制台抛出 TypeError，统计结果无法显示"
+      ],
+      "suggested_fix": "计算前先判空：if (!latest) { box.textContent = '暂无任务'; } 否则再读取 latest.text，也可用可选链 latest?.text ?? ''。",
+      "confidence": "high"
+    },
+    "extra": {}
+  },
+  {
+    "id": "BUG-004",
+    "signature": "5a1bbc087e",
+    "kind": "js_error",
+    "kind_label": "未捕获异常",
+    "title": "Cannot read properties of null (reading 'focus')",
+    "title_llm": "空输入提交时访问不存在的提示元素 focus 崩溃",
+    "message": "Cannot read properties of null (reading 'focus')",
+    "stack": "TypeError: Cannot read properties of null (reading 'focus')\n    at addTodo (http://127.0.0.1:60797/app.js:48:41)\n    at HTMLFormElement.<anonymous> (http://127.0.0.1:60797/app.js:90:5)",
+    "url": "http://127.0.0.1:60797/index.html",
+    "page_title": "BuggyTodo · 任务清单",
+    "step": 25,
+    "count": 1,
+    "severity": "high",
+    "severity_source": "llm",
+    "first_seen": "2026-12-31 11:36:34",
+    "trail": [
+      "直接打开 http://127.0.0.1:60797/index.html",
+      "button#sync-btn 「同步云端」",
+      "a 「关于本工具」",
+      "a 「回到任务清单」",
+      "button 「未完成」",
+      "button#stats-btn 「统计」",
+      "a 「关于本工具」",
+      "a 「返回首页」",
+      "button 「全部」",
+      "button 「已完成」",
+      "button 「已完成」",
+      "button#clear-done 「清除已完成」",
+      "button#export-btn 「导出 JSON」",
+      "button#add-btn 「添加」"
+    ],
+    "occurrences": [],
+    "screenshot": "screenshots/BUG-004.png",
+    "analysis": {
+      "title": "空输入提交时访问不存在的提示元素 focus 崩溃",
+      "severity": "high",
+      "category": "空指针/未定义访问（TypeError）",
+      "root_cause": "app.js:48 的 addTodo() 在输入为空时调用 document.getElementById('empty-tip').focus()，但页面上的提示元素 id 是 empty-hint，getElementById 返回 null，访问 focus 抛 TypeError。空输入提交必然崩溃，且页面没有任何空输入提示。",
+      "trigger_condition": "输入框为空时点击「添加」或在输入框内按回车。",
+      "reproduction_steps": [
+        "打开首页",
+        "保持输入框为空（或清空后），点击「添加」",
+        "控制台抛出 TypeError，添加失败且界面无提示"
+      ],
+      "suggested_fix": "把 id 改为页面实际存在的 empty-hint，并判空：const tip = document.getElementById('empty-hint'); if (tip) tip.focus();",
+      "confidence": "high"
+    },
+    "extra": {}
+  }
+]

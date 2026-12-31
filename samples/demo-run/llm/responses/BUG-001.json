@@ -1,0 +1,14 @@
+{
+  "title": "导出 JSON 时读取空值 length 抛空指针异常",
+  "severity": "high",
+  "category": "空指针/未定义访问（TypeError）",
+  "root_cause": "app.js:79 的 exportJson 中，raw = JSON.parse(localStorage.getItem('todos'))。应用从未把 todos 写入 localStorage，getItem 返回 null，JSON.parse(null) 结果为 null，随后访问 raw.length 抛出 TypeError。",
+  "trigger_condition": "页面加载后直接点击「导出 JSON」按钮。",
+  "reproduction_steps": [
+    "打开站点首页",
+    "无需任何前置操作，直接点击「导出 JSON」",
+    "控制台抛出 TypeError，导出功能完全不可用"
+  ],
+  "suggested_fix": "读取时兜底为空数组 const raw = JSON.parse(localStorage.getItem('todos') || '[]')，并对无数据的情况给出界面提示。",
+  "confidence": "high"
+}

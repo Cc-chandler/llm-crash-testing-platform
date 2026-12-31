@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 平台运行产物（每次测试生成，不入库；演示证据见 samples/demo-run/）
+code/runs/
+code/examples/*/webtest-target.log
+
+# 开发期临时文件
+_shots/
+_last_run_id.txt
+video/_tmp/
+*.tmp
