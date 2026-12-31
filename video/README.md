@@ -1,44 +1,38 @@
 # video/ — 演示录像
 
-本目录存放平台成功运行的演示录像（WebM，浏览器直接能播）。
+本目录存放平台实际运行的录像，全部为 **MP4（H.264）**，Chrome / Edge / PotPlayer / VLC 均可直接播放。
 
-## 当前文件
+| 文件 | 时长 | 录的是什么 |
+|---|---|---|
+| `demo-platform.mp4` | 2:15 | 平台网页端完整操作：选示例 `android-crashlab` → 20 步 / 种子 2026 → 实时进度与日志 → 完成（2 个 Bug）→ 平台内报告 → 打开 HTML 报告（检测项与结果 / 探索覆盖 / Bug 详情） |
+| `demo-android-crashlab.mp4` | 1:50 | 模拟器实屏：CrashLab 20 步探索。点到「触发空指针」「触发数组越界」→ 系统弹窗 `CrashLab keeps stopping` → 平台关闭弹窗、重新拉起应用继续探索，共 2 个 Bug |
+| `demo-android-clash.mp4` | 2:34 | 模拟器实屏：Clash Meta（`universal-release.apk`）40 步探索。Settings / AppSettings / Logs / Logcat / Help / OverrideSettings 等 8 个界面，0 个 Bug |
+| `demo-android-ovaa.mp4` | 1:08 | 模拟器实屏：OVAA（Oversecured Vulnerable Android App 1.0.0）20 步。停在登录页 `LoginActivity`（平台只做点击 / 滑动 / 返回，不输入文本），0 个 Bug |
+| `demo-android-androgoat.mp4` | 1:22 | 模拟器实屏：AndroGoat（OWASP 教学 App）25 步。覆盖 Main / HardCode / HardcodeView 3 个界面，在「Hardcode Issues」页反复点击输入框、按 VERIFY 提交 promocode，0 个 Bug |
+| `demo-android-currency.mp4` | 1:24 | 模拟器实屏：Currency（F-Droid 上的普通开源汇率换算 App）25 步。点币种行、Add 添加货币、CLEAR 清空、切换 CZK / GBP 等，2 个界面（Main / ChoiceDialog），0 个 Bug |
+| `demo-android-injuredandroid.mp4` | 1:34 | 模拟器实屏：InjuredAndroid（B3nac 教学靶场 App，15 个关卡入口）30 步探索。Main 列表 → FLAG FOUR - LOGIN 2 / FLAG SIX - LOGIN 3 两个关卡页，在 flag 输入框反复 SUBMIT，3 个界面，0 个 Bug |
+| `demo-web.mp4` | 0:50 | 网页模式：`buggy-todo` 30 步 / 种子 2026 → 4 个 Bug（3 个未捕获异常 + 1 个 `console.error`）→ HTML 报告 |
 
-| 文件 | 说明 |
-|---|---|
-| `demo-android.webm` | **Android 模式演示**（约十几秒，1280×900）：打开平台 → 历史里选 `android-crashlab` 这次运行 → 滚动查看概览（测试设备 `emulator-5554`、被测应用 `com.webtest.crashlab`、覆盖界面 1、耗时 88.6 秒、2 个 Bug）与两张 Bug 卡片（崩溃堆栈、触发步骤、截图、LLM 根因分析）→ 回到顶部点示例徽章 |
-| `demo-web.webm` | **网页模式演示**（约 29 秒，1280×800）：历史报告 → 选 `buggy-todo` → 改成 30 步开始测试 → 进度实时变化 → 抓到 4 个 Bug → 打开「生成提示词」弹窗 |
-| `record_demo_android.py` | 录 `demo-android.webm` 的脚本（平台运行时执行；没有历史运行时会自动从 `samples/demo-run-android/` 恢复一份） |
-| `record_demo.py` | 录 `demo-web.webm` 的脚本（历史版本，同理可用） |
-
-## demo-android.webm 里录了什么
+## demo-platform.mp4 时间轴
 
 | 时间 | 画面 |
 |---|---|
-| 0–2 s | 打开平台首页（顶部显示 Android 设备已连接 `emulator-5554`、示例徽章含 `android-crashlab`） |
-| 2–4 s | 点历史运行 `android-crashlab`（完成），右侧出现汇总：测试设备、被测应用、探索步数 20/20、覆盖界面 1、耗时 88.6 s、发现 Bug 2、高 2 / 中 0 / 低 0、LLM 已分析 2/2 |
-| 4–12 s | 滚动查看 BUG-001：`FATAL EXCEPTION: main | java.lang.NullPointerException …`、堆栈折叠、复现步骤「点击「触发空指针」」、触发截图（CrashLab 三按钮界面）、LLM 根因分析（含 `MainActivity.java:45` 定位与修复建议） |
-| 12–18 s | 继续滚动查看 BUG-002（`ArrayIndexOutOfBoundsException`，触发 5 次），回到顶部点一下示例徽章 |
+| 0:00–0:10 | 打开平台首页（顶部设备栏：Android 设备已连接 `emulator-5554`；示例徽章含 `android-crashlab`）→ 点示例 → 步数 20、种子 2026 → 点「开始测试」 |
+| 0:10–1:50 | 运行进度实时推进：进度条、当前动作（点击「触发空指针」「触发数组越界」…）、日志滚动（第 1 步就抓到 `FATAL EXCEPTION`） |
+| 1:50–2:02 | 测试完成：汇总（测试设备、被测应用、探索步数 20/20、覆盖界面 1、耗时 107.3 秒、发现 Bug 2、高 2 / 中 0 / 低 0）与两张 Bug 卡片（堆栈、复现步骤、触发截图） |
+| 2:02–2:15 | 打开 HTML 报告：结论条 → 检测项与结果（应用崩溃、ANR、权限弹窗、崩溃弹窗、异常退出恢复、界面探索覆盖）→ 探索覆盖 → Bug 详情 |
 
-> 说明：Android 运行本身耗时约 90 秒（模拟器安装 + 20 步探索），录像没有录实时跑的过程，而是录「已完成的报告」；
-> 实时探索的每一步日志、动作与 Bug 增长见 `samples/demo-run-android/log.txt` 与 `report.html`。
-> 若想录实时过程：平台运行时点示例 `android-crashlab` → 开始测试，等 90 秒即可，脚本可照 `record_demo_android.py` 改成「点击开始按钮 + 等 `测试完成`」。
+## demo-android-crashlab.mp4 里能看到什么
 
-## 重新录制
+| 时间 | 画面 |
+|---|---|
+| 0:00–0:10 | 模拟器启动 CrashLab（三个按钮：正常操作 / 触发空指针 / 触发数组越界） |
+| 0:10–0:35 | 第 1 步点到「触发空指针」→ 应用崩溃 → 系统弹窗 `CrashLab keeps stopping` → 平台点「Close app」并重新拉起应用 |
+| 0:35–1:50 | 继续随机点击：再次触发空指针、触发数组越界（第 2 个 Bug），崩溃 / 重启 / 再进入循环，直到 20 步结束 |
 
-```bash
-# 终端 1：启动平台
-python code/run.py --no-browser --port 7860
+## 说明
 
-# 终端 2：录屏（输出 video/demo-android.webm 或 video/demo-web.webm）
-python video/record_demo_android.py
-python video/record_demo.py
-```
-
-脚本用 Playwright 的 `record_video` 直接录浏览器里运行的真实页面，不需要 OBS。若想配旁白，用任意剪辑软件把 webm 与录音合成，或改用 OBS 录整个桌面。
-
-## 配音稿（Android 版，可选）
-
-> 这是 WebTest，网页版的 Android 应用自动测试平台，输入是待测 APK 所在目录。
-> 顶部显示模拟器已经连上，左边选示例 CrashLab，点开始测试——平台会安装 APK、在模拟器里随机点击探索二十步，从 logcat 里抓崩溃。
-> 右边是这次运行的结果：两个 Bug，空指针和数组越界，各自带崩溃堆栈、触发步骤、出错截图，以及大模型给出的根因分析和修复建议。
+- 录像都是平台真实运行的画面（Android 段为模拟器 `emulator-5554` 实屏，网页段为浏览器页面），未剪辑、未配音。
+- 出现 0 个 Bug 的 App 不代表平台失效：平台只统计**崩溃 / ANR**（logcat 里的 `FATAL EXCEPTION` / `ANR in <包名>`）。OVAA、AndroGoat、InsecureShop 这类教学 App 的漏洞在逻辑与配置层（越权、硬编码、不安全存储），不是崩溃型；Clash 是成熟应用。详见 readme §10、§12。
+- 为什么 OVAA / AndroGoat 只停在一个界面：平台的输入只有点击、滑动、返回，不做文本输入；登录页、promocode 校验过不去，所以探索停在入口界面——这是当前探索策略的已知边界（readme §5.2）。
+- 想自己再录：平台运行时用任意录屏工具（OBS / 模拟器自带录屏 / `adb shell screenrecord`）录模拟器窗口即可，产物即 MP4。

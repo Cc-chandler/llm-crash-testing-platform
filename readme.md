@@ -67,10 +67,15 @@ python code/cli.py apply <run_id> BUG-001 resp.json                            #
 | InsecureShop（OWASP 教学漏洞 App） | `C:\Users\86184\Android\apk_single` | 14 / 5 | 46.6 秒 | 0 个崩溃（一直停在 LoginActivity：它是**逻辑漏洞**类 App，不是崩溃型） |
 | DamnVulnerableBank（教学漏洞 App） | `D:\apk-samples` | 28 / 7（与 InsecureShop 同批） | 196.3 秒 | 0 个崩溃；该 App 在本 AVD 一启动就 Toast「**Phone is Rooted**」并自行退出，没有可交互界面 |
 | Clash Meta for Android（`universal-release.apk`） | `C:\Users\86184\Android\apk_clash` | 10 / 3 | 48.9 秒 | 0 个 Bug；能自动点掉 Android 13 的通知权限弹窗，进入 Settings / Logs / Help 等页面正常探索 |
+| Clash Meta（40 步，录屏那次） | `C:\Users\86184\Android\apk_clash` | 40 / 2026 | 152.7 秒 | 0 个 Bug；8 个界面（Settings / AppSettings / Logs / Logcat / Help / OverrideSettings / Main / MainActivityAlias），中途退回桌面 2 次，均由平台自动重新拉起继续 |
+| OVAA 1.0.0（Oversecured Vulnerable Android App） | `C:\Users\86184\Android\apks\ovaa` | 20 / 2026 | 66.4 秒 | 0 个 Bug；停在登录页 `LoginActivity`（平台只点击/滑动、不输入文本，过不了登录） |
+| AndroGoat（OWASP 教学 App） | `C:\Users\86184\Android\apks\androgoat` | 25 / 2026 | 80.9 秒 | 0 个 Bug；3 个界面（Main / HardCode / HardcodeView），在 promocode 输入框反复尝试提交 |
+| Currency（F-Droid 开源汇率换算 App） | `C:\Users\86184\Android\apks\fdroid-currency` | 25 / 2026 | 83.5 秒 | 0 个 Bug；2 个界面（Main / ChoiceDialog），点币种行、Add / CLEAR、切换 CZK / GBP 等交互正常 |
+| InjuredAndroid（B3nac 教学靶场，15 个关卡） | `C:\Users\86184\Android\apks\injuredandroid` | 30 / 2026 | 92.4 秒 | 0 个 Bug；3 个界面（Main / FlagFour / FlagSixLogin），在 flag 输入框反复 SUBMIT |
 | `buggy-todo`（网页模式示例） | `code/examples/buggy-todo` | 40 / 2026 | 13–15 秒 | 4 个 Bug（3 个未捕获异常 + 1 个 `console.error`），3 个不同种子均抓齐 |
 | `clean-site`（网页模式对照） | `code/examples/clean-site` | 40 / 2026 | ~12 秒 | 0 个 Bug（无误报） |
 
-> CrashLab 的完整运行产物（`report.html`、`report.md`、`bugs.json`、`screenshots/`、`llm/requests`、`llm/responses`）见 [`samples/demo-run-android/`](samples/demo-run-android/)；网页模式的历史演示见 [`samples/demo-run/`](samples/demo-run/)。
+> CrashLab 的完整运行产物（`report.html`、`report.md`、`bugs.json`、`screenshots/`、`llm/requests`、`llm/responses`）见 [`samples/demo-run-android/`](samples/demo-run-android/)；网页模式的历史演示见 [`samples/demo-run/`](samples/demo-run/)。演示录像见 [`video/`](video/)：平台网页端操作 1 段 + 模拟器实屏 6 段（CrashLab / Clash / OVAA / AndroGoat / Currency / InjuredAndroid）+ 网页模式 1 段，全部 MP4。
 
 ---
 
@@ -321,7 +326,7 @@ web-testing-platform/
 │   │   ├── buggy-todo/        #   网页示例（4 个缺陷）
 │   │   └── clean-site/        #   网页对照站
 │   └── tests/                 # 37 个 pytest 测试（含 Android 单元测试 + 真实浏览器端到端）
-├── video/                     # 演示录像（demo-android.webm + demo-web.webm）+ 录制说明与脚本
+├── video/                     # 演示录像（MP4）：平台操作 demo-platform + 模拟器实屏（CrashLab / Clash / OVAA / AndroGoat / Currency / InjuredAndroid）+ 网页模式 demo-web
 ├── prompt/                    # 与大模型的完整交互记录
 │   ├── README.md
 │   ├── 01-构建对话记录.md      #   构建/调试本平台的对话（分轮导出）
@@ -342,7 +347,7 @@ web-testing-platform/
 
 **只抓硬崩溃/ANR = 高精确、低召回。** 按课程 L0 的术语：平台报告的 Android 崩溃几乎都是真实存在的运行时错误（误报 FP 很低），偏向**完备（Completeness，允许漏报、不误报）**；它**不可靠（不 Sound）**——逻辑漏洞、越权、明文传输、界面不一致这类问题不会被判出来。这是课程口径下「崩溃/错误」的必然边界，也是后续工作的入口。
 
-**实测印证**：InsecureShop / DamnVulnerableBank 是 OWASP 的「漏洞」教学 App，它们不会崩，所以本平台对它们报 0 个 Bug——**不是平台坏了，而是它们没有"崩溃"类缺陷**；要抓"漏洞"需要测试预言（差分/蜕变/性质测试）或专门的安全扫描。Clash Meta 是成熟应用，10 步随机探索未发现崩溃属正常。
+**实测印证**：InsecureShop / DamnVulnerableBank / OVAA / AndroGoat 是「漏洞」教学 App，它们的漏洞在逻辑与配置层（越权、硬编码、不安全存储），不是崩溃型，所以本平台对它们报 0 个 Bug——**不是平台坏了，而是它们没有"崩溃"类缺陷**；要抓"漏洞"需要测试预言（差分/蜕变/性质测试）或专门的安全扫描。Clash Meta 是成熟应用，40 步随机探索覆盖 8 个界面、未发现崩溃属正常。
 
 **为什么不做「测试预言」**：课程 L1.7 指出测试的另一半是「怎么判对错」——差分测试、蜕变测试（SetDroid：改设置再改回，行为应一致）、性质测试（PBFDroid：`ϕ=⟨Pre,E,R,Post⟩`，内部数据与界面应一致）。这些针对的是**没有崩溃但行为错误**的缺陷，本平台当前形态按约定不做；若加，最自然的接入点是探索引擎的每步之后（`M5/M6/M7`），报告与 LLM 层无需改动。
 
@@ -373,7 +378,7 @@ web-testing-platform/
 | L1.8 uiautomator2 / Kea2 | **直接采用**：uiautomator2 读界面树 + 随机探索；参考样例也是 `android-testing-platform` 同源思路（另参见 Kea2 的性质测试，本平台未做） |
 | L0 误报/漏报、Precision/Recall、Sound/Completeness | 见本节 |
 
-**评估自己的指标**：`precision = 确认的 Bug 数 / 报告 Bug 数`、`recall = 抓到的植入缺陷数 / 植入缺陷总数`。CrashLab 植入 2 个崩溃点，20 步两种都抓到（`recall = 1.0`），且报告的两条都与源码 `MainActivity.java:45/55` 对得上（`precision = 1.0`）；`clean-site` 与 Clash、InsecureShop 均为 0 误报。只是小样本自测，不代表真实项目的召回率。
+**评估自己的指标**：`precision = 确认的 Bug 数 / 报告 Bug 数`、`recall = 抓到的植入缺陷数 / 植入缺陷总数`。CrashLab 植入 2 个崩溃点，20 步两种都抓到（`recall = 1.0`），且报告的两条都与源码 `MainActivity.java:45/55` 对得上（`precision = 1.0`）；`clean-site` 与 Clash、InsecureShop、OVAA、AndroGoat 均为 0 误报。只是小样本自测，不代表真实项目的召回率。
 
 ---
 
