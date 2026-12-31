@@ -6,7 +6,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `demo-android.webm` | **Android 模式演示**（约 18 秒，1280×900）：打开平台 → 历史里选 `android-crashlab` 这次运行 → 滚动查看概览（测试设备 `emulator-5554`、被测应用 `com.webtest.crashlab`、覆盖界面 1、耗时 88.6 秒、2 个 Bug）与两张 Bug 卡片（崩溃堆栈、触发步骤、截图、LLM 根因分析）→ 回到顶部点示例徽章 |
+| `demo-android.webm` | **Android 模式演示**（约十几秒，1280×900）：打开平台 → 历史里选 `android-crashlab` 这次运行 → 滚动查看概览（测试设备 `emulator-5554`、被测应用 `com.webtest.crashlab`、覆盖界面 1、耗时 88.6 秒、2 个 Bug）与两张 Bug 卡片（崩溃堆栈、触发步骤、截图、LLM 根因分析）→ 回到顶部点示例徽章 |
 | `demo-web.webm` | **网页模式演示**（约 29 秒，1280×800）：历史报告 → 选 `buggy-todo` → 改成 30 步开始测试 → 进度实时变化 → 抓到 4 个 Bug → 打开「生成提示词」弹窗 |
 | `record_demo_android.py` | 录 `demo-android.webm` 的脚本（平台运行时执行；没有历史运行时会自动从 `samples/demo-run-android/` 恢复一份） |
 | `record_demo.py` | 录 `demo-web.webm` 的脚本（历史版本，同理可用） |
@@ -37,7 +37,7 @@ python video/record_demo.py
 
 脚本用 Playwright 的 `record_video` 直接录浏览器里运行的真实页面，不需要 OBS。若想配旁白，用任意剪辑软件把 webm 与录音合成，或改用 OBS 录整个桌面。
 
-## 配音稿（Android 版，可选，约 18 秒）
+## 配音稿（Android 版，可选）
 
 > 这是 WebTest，网页版的 Android 应用自动测试平台，输入是待测 APK 所在目录。
 > 顶部显示模拟器已经连上，左边选示例 CrashLab，点开始测试——平台会安装 APK、在模拟器里随机点击探索二十步，从 logcat 里抓崩溃。

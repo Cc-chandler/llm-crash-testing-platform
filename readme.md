@@ -306,7 +306,7 @@ web-testing-platform/
 │   │   ├── buggy-todo/        #   网页示例（4 个缺陷）
 │   │   └── clean-site/        #   网页对照站
 │   └── tests/                 # 37 个 pytest 测试（含 Android 单元测试 + 真实浏览器端到端）
-├── video/                     # 演示录像（demo-web.webm）+ 录制说明与脚本
+├── video/                     # 演示录像（demo-android.webm + demo-web.webm）+ 录制说明与脚本
 ├── prompt/                    # 与大模型的完整交互记录
 │   ├── README.md
 │   ├── 01-构建对话记录.md      #   构建/调试本平台的对话（分轮导出）
