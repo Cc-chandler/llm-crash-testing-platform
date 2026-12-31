@@ -93,3 +93,15 @@ def test_focus_timeout_anr_not_counted():
 12-31 16:08:59.346   607 12356 D ActivityManager: Completed ANR of com.demo.app in 163ms, latency 1ms
 """
     assert ae.detect_crash("com.demo.app", log_text=log) is None
+
+
+def test_single_apk_file_path_supported(tmp_path):
+    """用户直接填一个 .apk 文件（不是目录）也应能识别；非 .apk 文件不算。"""
+    apk = tmp_path / "demo.apk"
+    apk.write_bytes(b"PK")
+    assert ae.has_apks(apk) is True
+    assert ae.list_apks(apk) == [str(apk)]
+    assert ae.has_apks(tmp_path) is True
+    other = tmp_path / "note.txt"
+    other.write_text("x", encoding="utf-8")
+    assert ae.has_apks(other) is False
