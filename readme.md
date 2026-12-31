@@ -252,7 +252,7 @@ WEBTEST_LLM_MODEL=gpt-4o-mini                    # 可选
 
 ## 8. 待测目录约定
 
-**Android（优先）**：目录里有 `*.apk` 就走 Android 引擎；多个 APK 会逐个安装、按步数平分（每个至少 5 步）；APK 的包名用 `androguard` 从 manifest 解析；`.apk` 本身也可以在子目录里（只看目录当层，建议把 APK 直接放在待测目录）。
+**Android（优先）**：目录里有 `*.apk` 就走 Android 引擎（也可以**直接填单个 `.apk` 文件的路径**，此时只测这一个文件）；多个 APK 会逐个安装、按步数平分（每个至少 5 步）；APK 的包名用 `androguard` 从 manifest 解析；`.apk` 本身也可以在子目录里（只看目录当层，建议把 APK 直接放在待测目录）。
 
 **网页**（兼容保留）：目录本身或 `dist/ public/ build/ www/ site/` 下有 `index.html` 即可；需要启动命令的站点在目录里放 `webtest.json`：
 

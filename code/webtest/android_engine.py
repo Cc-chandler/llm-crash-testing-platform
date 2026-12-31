@@ -191,7 +191,15 @@ def device_info():
 
 # --------------------------------------------------------------------- APK 工具
 
+def _single_apk(target_dir):
+    """用户直接填了一个 .apk 文件路径（而不是目录）时，返回该文件路径。"""
+    p = str(target_dir)
+    return p if p.lower().endswith(".apk") and os.path.isfile(p) else None
+
+
 def has_apks(target_dir):
+    if _single_apk(target_dir):
+        return True
     try:
         return bool(glob.glob(os.path.join(str(target_dir), "*.apk")))
     except Exception:
@@ -199,6 +207,8 @@ def has_apks(target_dir):
 
 
 def list_apks(target_dir):
+    if _single_apk(target_dir):
+        return [str(target_dir)]
     return sorted(glob.glob(os.path.join(str(target_dir), "*.apk")))
 
 

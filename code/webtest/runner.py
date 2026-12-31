@@ -46,7 +46,8 @@ def execute_run(run_id, runs_dir, target_dir, steps=40, seed=None, headless=True
         run["status"] = "running"
         run["phase"] = "starting"
         write_json(run_dir / "run.json", run)
-        log(f"目标目录：{target_dir}")
+        is_single = str(target_dir).lower().endswith(".apk")
+        log(f"待测 APK：{target_dir}" if is_single else f"目标目录：{target_dir}")
         log("检测到 .apk：使用 Android 执行引擎（adb + uiautomator2）" if is_android
             else "未检测到 .apk：使用网页执行引擎（Playwright）")
 

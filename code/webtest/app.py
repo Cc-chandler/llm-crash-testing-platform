@@ -180,10 +180,14 @@ def create_run(body: RunCreate):
     p = Path(target).expanduser()
     if not p.exists():
         raise HTTPException(status_code=400, detail=f"目录不存在：{p}")
-    if not p.is_dir():
+    single_apk = p.is_file() and p.suffix.lower() == ".apk"
+    if not p.is_dir() and not single_apk:
+        if p.is_file():
+            raise HTTPException(status_code=400, detail=(
+                f"这是文件，不是目录：{p}。请填它所在的文件夹，或直接填 .apk 文件路径（只支持单个 .apk）。"))
         raise HTTPException(status_code=400, detail=f"不是目录：{p}")
-    is_android = android_engine.has_apks(p)
-    is_web = (p / "index.html").is_file() or (p / "webtest.json").is_file()
+    is_android = single_apk or android_engine.has_apks(p)
+    is_web = (not single_apk) and ((p / "index.html").is_file() or (p / "webtest.json").is_file())
     if not is_android and not is_web:
         raise HTTPException(status_code=400,
                             detail="目录里既没有 .apk（Android 应用），也没有 index.html / webtest.json（网页项目）。"
